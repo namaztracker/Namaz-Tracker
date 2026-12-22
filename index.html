@@ -102,6 +102,29 @@ button{transition:scale var(--tp) var(--pop),background-color .22s,border-color 
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:8px;text-align:center}.cal small{font-size:13px;color:var(--soft)}.cell{padding:6px 0 8px;border-color:transparent;border-radius:var(--rd);line-height:1.2;min-height:44px}.cell:disabled{opacity:.35}.cell b{display:block;font-size:15px;font-weight:500}.cell[aria-pressed=true]{border-color:var(--gold);background:var(--hl)}
 .owe{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:9px 0}.owe p{flex:1}.owe small{display:block;color:var(--soft);font-size:14px}.owe button{color:var(--gold)}#owe-n{margin:6px 0 10px}
 
+/* Salim, the guide */
+.salim{display:block;width:100%;height:auto;overflow:visible}.salim .g-head{transform-origin:120px 200px;animation:g-nod 5.6s ease-in-out infinite alternate}.salim .g-beard{transform-origin:120px 140px;animation:g-sway 3.7s ease-in-out infinite alternate}.salim .g-glint{animation:g-glint 6s ease-in-out infinite}.salim .g-arm{transform-origin:212px 290px}.salim .g-mouth{transform-origin:120px 155px}.salim .g-brow,.salim .g-shades{transition:transform var(--te) var(--ease)}
+.wave .g-arm{animation:g-wave .52s ease-in-out 6 alternate}.talk .g-mouth{animation:g-talk .19s ease-in-out infinite alternate}.talk .g-beard{animation-duration:.6s}.talk .g-brow{transform:translateY(-3px)}.peek .g-shades{transform:translateY(17px)}.peek .g-brow{transform:translateY(-6px)}
+@keyframes g-nod{from{transform:rotate(-1.6deg)}to{transform:rotate(2deg) translateY(1.5px)}}@keyframes g-sway{from{transform:skewX(-1.2deg)}to{transform:skewX(1.4deg) scaleY(1.012)}}@keyframes g-glint{0%,72%{transform:translateX(-34px)}92%,to{transform:translateX(42px)}}@keyframes g-wave{from{transform:rotate(-9deg)}to{transform:rotate(15deg)}}@keyframes g-talk{from{transform:scaleY(.35)}to{transform:scaleY(1.05)}}
+#gi{position:fixed;z-index:5;left:0;top:0;width:60px;height:60px;min-height:0;padding:0;border-radius:50%;border:2.5px solid var(--gold);background:var(--field);overflow:hidden;box-shadow:0 8px 24px #0006;touch-action:none;transition:scale var(--tp) var(--pop),opacity .3s;will-change:transform}#gi svg{pointer-events:none;overflow:hidden}#gi.off{opacity:0;pointer-events:none;scale:.4}
+:is(.ropen,.qhide,.coach) #gi{opacity:0;pointer-events:none;scale:.6}.coach.last #gi{opacity:1;scale:1}
+#co{position:fixed;inset:0;z-index:9;overflow:hidden;touch-action:none;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}.coach #co{visibility:visible;opacity:1;transition:opacity .3s}
+#co-h{position:absolute;left:0;top:0;border-radius:24px;box-shadow:0 0 0 200vmax #050a08c4;outline:2.5px solid var(--goldhi);outline-offset:3px}#co-h.none{outline-color:transparent}
+#co-b{position:absolute;inset:0 14px auto;max-width:460px;margin:auto;will-change:transform}
+#co-f{width:138px;margin:0 0 -14px 10px}.big #co-f{width:216px;margin:0 auto -20px}
+.gc{position:relative;background:var(--bg);color:var(--ink);border:1px solid var(--gl);border-radius:26px;padding:17px 18px 14px;box-shadow:0 18px 50px #0007}.gc h3{font-size:23px;margin-bottom:5px}.gc p{font-size:16px;min-height:47px}
+.wd{animation:wd .3s ease-out backwards}@keyframes wd{from{opacity:0;translate:0 5px}}
+.gf{display:flex;align-items:center;gap:8px;margin-top:13px}.gf #co-n{margin-left:auto;border-radius:24px;padding:0 24px}#co-s{border-color:transparent;color:var(--soft);padding:0 8px}#co-p{border-radius:24px;color:var(--gold)}
+#co-d{display:flex;gap:5px;margin-top:13px}#co-d i{height:5px;flex:1;border-radius:3px;background:var(--trk);overflow:hidden}#co-d i::after{content:"";display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform var(--te) var(--ease)}#co-d i.ok::after{transform:none}
+#gd{padding:0;height:92dvh;overflow:hidden;flex-direction:column}#gd[open]{display:flex}#gd::before{z-index:2}
+.gt{display:flex;align-items:flex-end;gap:6px;padding:20px 18px 0 12px;background:linear-gradient(var(--hl),transparent);border-bottom:1px solid var(--line)}.gt>div:first-child{width:112px;height:112px;overflow:hidden;flex:none}.gt>div:nth-child(2){flex:1;padding-bottom:16px}.gt h2{font-size:26px}.gt .ic{align-self:flex-start;color:var(--gold);border:0}
+#gd-l{flex:1;overflow-y:auto;padding:16px 16px 8px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}#gd-l>*{flex:none}
+.sb{max-width:88%;align-self:flex-start;background:var(--hl);border:1px solid var(--line);border-radius:20px 20px 20px 6px;padding:11px 15px}.sb.me{align-self:flex-end;background:var(--gold);color:var(--on);border-color:var(--gold);border-radius:20px 20px 6px 20px}.sb button{margin-top:10px;min-height:44px;border-radius:22px;font-weight:700}
+.dt{display:flex;gap:5px;padding:15px 17px}.dt i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:dt .5s ease-in-out infinite alternate}.dt i:nth-child(2){animation-delay:.14s}.dt i:nth-child(3){animation-delay:.28s}@keyframes dt{to{transform:translateY(-6px);opacity:.5}}
+.qs{display:flex;flex-wrap:wrap;gap:8px}.qs button{min-height:44px;border-radius:22px;font-size:15px;color:var(--gold);padding:0 15px}
+#gd form{display:flex;gap:8px;padding:10px 14px 16px;border-top:1px solid var(--line)}#gd input{flex:1;min-height:50px;font-size:16px;background:var(--deep);border:1px solid var(--line);border-radius:25px;padding:0 18px;-webkit-user-select:text;user-select:text}#gd form button{border-radius:25px;min-height:50px}
+#p-fig{width:176px;margin:-14px auto 12px}#p-fig svg{overflow:hidden;border-radius:0 0 40px 40px}
+
 /* Sheets */
 dialog{color:var(--ink);background:var(--bg);border:1px solid var(--gl);padding:0}
 dialog:focus{outline:none}dialog::backdrop{background:#0008;animation:dimin .3s ease-out}dialog.out::backdrop{opacity:0;transition:opacity .26s}@keyframes dimin{from{opacity:0}}
@@ -143,7 +166,7 @@ window.NamazFile={save(json,name){const f=new File([json],name,{type:'applicatio
   else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);done(true)}return true},
  open(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{if(i.files[0])window.onRestore?.(await i.files[0].text())};i.click();return true}};
 navigator.storage?.persist?.();navigator.serviceWorker?.register('sw.js').catch(()=>{});}
-</script><script src="cities.js"></script><script src="themes.js"></script><script src="duas.js"></script><script>
+</script><script src="cities.js"></script><script src="themes.js"></script><script src="duas.js"></script><script src="guide.js"></script><script>
 // Marks are kept in this app's own storage on the phone.
 window.claude=(()=>{
  let all={},cb;const read=t=>{try{const v=JSON.parse(t);return v&&typeof v==='object'&&!Array.isArray(v)?v:null}catch(e){return null}};
@@ -157,7 +180,7 @@ window.claude=(()=>{
   async update(v){const n=structuredClone(all);merge(n[id]??={},v);put(n)}})};
  return{use:async n=>(await window.GATE,n)==='db'?{collection:()=>col}:{id:async()=>'me'}};
 })();
-window.appBack=()=>{const d=document.querySelector('dialog[open]');if(d){if(d.dataset.first)return false;d.close();return true}return window.qiblaOff?.()||window.duasOff?.()||window.recOff?.()||false};
+window.appBack=()=>{const d=document.querySelector('dialog[open]');if(d){if(d.dataset.first)return false;d.close();return true}return window.coachOff?.()||window.qiblaOff?.()||window.duasOff?.()||window.recOff?.()||false};
 </script></head><body><div id="inst" hidden><div><img src="icon-192.png" alt=""><h1>Namaz</h1><p>Track your daily namaz. Free, no account needed.</p>
 <div id="in-a" hidden><a href="NamazTracker.apk" download>Download for Android</a><p style="margin-top:12px;font-size:15px">Open the downloaded file and tap Install. Your phone may ask you to allow it, because the app is not on the Play Store yet.</p></div>
 <div id="in-i" hidden><ol><li>Open this page in Safari</li><li>Tap the Share button</li><li>Tap Add to Home Screen, then Add</li><li>Open Namaz from your Home Screen</li></ol><p style="font-size:15px">Do this first. Marks made in the browser do not move to the Home Screen app.</p></div>
@@ -204,13 +227,16 @@ window.GATE=new Promise(go=>{const s=navigator.standalone||matchMedia('(display-
  <label class="lab" for="sg-n">Name (optional)</label><input type="text" id="sg-n" maxlength="60">
  <label class="lab" for="sg-c">Email or WhatsApp, if you want a reply (optional)</label><input type="text" id="sg-c" maxlength="80" autocapitalize="off">
  <p id="sg-say" role="status"></p><div class="act"><button type="button" id="sg-x">Close</button><button class="gold" id="sg-ok">Send</button></div></form><div id="sg-old" hidden><h3 style="margin:22px 0 8px">Sent by you</h3><div id="sg-list"></div></div></dialog>
-<dialog id="prof" class="full" aria-labelledby="p-h"><form id="p-f" novalidate><h2 id="p-h"></h2><p class="muted" id="p-sub"></p>
+<dialog id="prof" class="full" aria-labelledby="p-h"><form id="p-f" novalidate><div id="p-fig" class="wave" hidden></div><h2 id="p-h"></h2><p class="muted" id="p-sub"></p>
  <label class="lab" for="p-name">Your name</label><input type="text" id="p-name" maxlength="40" autocomplete="given-name" autocapitalize="words">
  <span class="lab" id="p-gl">Gender</span><div class="two" role="radiogroup" aria-labelledby="p-gl"><label><input type="radio" name="g" value="m">Male</label><label><input type="radio" name="g" value="f">Female</label></div>
  <label class="lab" for="p-city">City</label><input type="text" id="p-city" placeholder="Type your city" autocomplete="off" spellcheck="false"><div id="hits"></div><div id="p-prev" hidden></div>
  <details><summary>Calculation settings</summary><label class="lab" for="p-asr" style="margin-top:6px">Asr time</label><select id="p-asr"><option value="2">Hanafi (later)</option><option value="1">Shafi, Maliki, Hanbali (earlier)</option></select><label class="lab" for="p-meth">Fajr and Isha method</label><select id="p-meth"></select></details>
  <p id="p-err" role="alert"></p><div class="act"><button type="button" id="p-x">Cancel</button><button class="gold" id="p-ok">Save</button></div><button type="button" id="p-load" style="width:100%;margin-top:12px;border-color:transparent;color:var(--gold)">I have a backup to restore</button></form></dialog>
 <div id="pl" role="region" aria-label="Recitation" inert><div><b id="pl-t"></b><small id="pl-s" role="status"></small></div><button id="pl-p" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><path id="pl-i" d="M7 5H10.500V19H7ZM13.500 5H17V19H13.500Z"/></svg></button><button id="pl-n" aria-label="Next dua"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5L15 12L5 19ZM16 5H19V19H16Z"/></svg></button><button id="pl-x" aria-label="Stop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M6.500 6.500L17.500 17.500M17.500 6.500L6.500 17.500"/></svg></button><i id="pl-b"></i></div>
+<button id="gi" class="off" aria-label="Ask Salim, your guide"></button>
+<div id="co" role="dialog" aria-modal="true" aria-labelledby="co-t" inert><div id="co-h"></div><div id="co-b"><div id="co-f"></div><div class="gc"><h3 id="co-t"></h3><p id="co-x"></p><div id="co-d" aria-hidden="true"></div><div class="gf"><button id="co-s">Skip</button><button id="co-p">Back</button><button id="co-n" class="gold">Next</button></div></div></div></div>
+<dialog id="gd" class="sheet grab" aria-labelledby="gd-h"><div class="gt"><div id="gd-f"></div><div><h2 id="gd-h">Salim</h2><p class="muted">Your guide to the app</p></div><button id="gd-x" class="ic" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div><div id="gd-l" role="log"></div><form id="gd-q"><input type="text" id="gd-i" placeholder="Ask about the app" aria-label="Ask about the app" maxlength="140" autocomplete="off"><button class="gold">Ask</button></form></dialog>
 <div id="toast" role="status" hidden><span id="toast-t"></span><button id="toast-u">Undo</button></div>
 
 <script>
@@ -463,7 +489,7 @@ ${[['N',0],['E',90],['S',180],['W',270]].map(([t,d])=>`<text transform="rotate($
 <g id="q-sun" visibility="hidden"><path d="${Array.from({length:12},(_,i)=>{const a=i*30*rad;return`M${130+12*Math.sin(a)} ${38-12*Math.cos(a)}L${130+17*Math.sin(a)} ${38-17*Math.cos(a)}`}).join('')}" stroke="#ffb52e" stroke-width="2.500" stroke-linecap="round"/><circle cx="130" cy="38" r="9" fill="#ffd24d" stroke="#8a5a00" stroke-width="1"/></g><g id="q-arm"><path d="M130 146L121 130L130 72Z" fill="${d[3]}"/><path d="M130 146L139 130L130 72Z" fill="${d[4]}"/><path d="M130 58L143 74H117Z" fill="${d[3]}" transform="translate(0 6)"/>
 <g transform="translate(130 38)"><circle r="19" fill="#0a2a20" stroke="#f1dda4" stroke-width="2"/><path d="M-10 -9H10V11H-10Z" fill="#060606"/><path d="M-10 -5H10V-1H-10Z" fill="#e3c678"/><path d="M1 3H6V11H1Z" fill="#e3c678"/></g></g></g><circle cx="130" cy="130" r="5" fill="#e3c678"/></g>
 <path d="M130 20L120 2H140Z" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.500"/>`};drawQ();
-let idle=false,iT;const root=document.documentElement,still=()=>root.classList.toggle('still',idle||scrollY>170||qOn||!!document.querySelector('dialog[open]')||['open','ropen','mopen'].some(c=>root.classList.contains(c))),wake=()=>{clearTimeout(iT);iT=setTimeout(()=>{idle=true;still()},25000);if(idle){idle=false;still()}};addEventListener('touchstart',wake,{passive:true});wake();addEventListener('scroll',still,{passive:true});
+let idle=false,iT;const root=document.documentElement,still=()=>root.classList.toggle('still',idle||scrollY>170||qOn||!!document.querySelector('dialog[open]')||['open','ropen','mopen','coach'].some(c=>root.classList.contains(c))),wake=()=>{clearTimeout(iT);iT=setTimeout(()=>{idle=true;still()},25000);if(idle){idle=false;still()}};addEventListener('touchstart',wake,{passive:true});wake();addEventListener('scroll',still,{passive:true});
 let qOn=false,qRaw=null,qShow=null,qHit=false,qT,qF;
 function qDraw(){
  if(!qOn)return;qF=requestAnimationFrame(qDraw);if(qRaw===null)return;
@@ -520,14 +546,14 @@ $('p-meth').innerHTML=Object.keys(M).map(k=>`<option value="${k}">${M[k][0]}</op
 $('p-asr').onchange=$('p-meth').onchange=preview;
 $('p-city').onfocus=()=>$('p-city').select();
 $('p-city').oninput=()=>{pick=null;preview();const q=$('p-city').value,l=find(q);$('hits').replaceChildren(...l.map(c=>{const b=document.createElement('button'),s=document.createElement('small');b.type='button';b.append(c.n+' ');s.textContent=cityName(c).slice(c.n.length+2);b.append(s);b.onclick=()=>{choose(c);$('p-city').blur()};return b}));if(!l.length&&fold(q).length>2){const p=document.createElement('p');p.className='muted';p.textContent='Not found. Try the nearest larger city.';$('hits').append(p)}};
-function openProf(){const first=!me;$('p-h').textContent=first?'Assalam-o-Alaikum':'Your profile';$('p-sub').textContent=first?'Tell us a little about you to set your namaz times. This stays on your phone.':'Kept only on this phone.';
+function openProf(){const first=!me;$('p-h').textContent=first?'Assalam-o-Alaikum':'Your profile';{const f=$('p-fig');f.hidden=!first;if(first&&!f.firstChild)f.innerHTML=window.salim('gp','-2 6 244 240')}$('p-sub').textContent=first?'I’m Salim, your guide. Tell me a little about you and I’ll set your namaz times. This stays on your phone.':'Kept only on this phone.';
  $('p-x').hidden=first;$('p-load').hidden=!first;$('p-ok').textContent=first?'Start':'Save';$('p-err').textContent='';$('p-name').value=me?.name||'';document.getElementsByName('g').forEach(x=>x.checked=x.value===me?.g);
  if(me){choose(me.city,false);$('p-asr').value=me.asr;$('p-meth').value=me.meth;preview()}$('prof').dataset.first=first?'1':'';$('prof').showModal();$('prof').scrollTop=0;document.activeElement?.blur()}
 $('prof').oncancel=e=>{if(!me)e.preventDefault()};
 const leave=(d,f)=>()=>{$(d).close();f()};
 $('open-prof').onclick=()=>{if(!ready)return;me?side(-1):openProf()};$('me-x').onclick=()=>side(0);
 $('open-pr').onclick=()=>openProf();$('open-bk').onclick=()=>{$('bk').showModal();document.activeElement?.blur()};$('bk-x').onclick=()=>$('bk').close();
-for(const d of[$('set'),$('bk'),$('sg')])d.addEventListener('click',e=>{if(e.target===d&&e.clientY<d.getBoundingClientRect().top)d.close()});
+for(const d of[$('set'),$('bk'),$('sg'),$('gd')])d.addEventListener('click',e=>{if(e.target===d&&e.clientY<d.getBoundingClientRect().top)d.close()});
 const shift=n=>{hadj=Math.max(-3,Math.min(3,adjOf()+n));lastMin=-1;tick();col.doc('prefs').set({...docs.prefs,hj:hadj}).catch(()=>{})};$('hj-m').onclick=()=>shift(-1);$('hj-p').onclick=()=>shift(1);
 $('p-x').onclick=()=>$('prof').close();
 // Starting jamaat times for a new city, from today's azan.
@@ -536,7 +562,7 @@ function applyMe(v){qiblaOff();me=v;city=v.city;asr=v.asr;meth=v.meth;memo={};se
 $('p-f').onsubmit=async e=>{e.preventDefault();const name=$('p-name').value.trim(),g=[...document.getElementsByName('g')].find(x=>x.checked)?.value;
  const bad=!name?'Please enter your name.':!g?'Please choose male or female.':!pick?'Please choose your city from the list.':'';if(bad)return $('p-err').textContent=bad;
  const first=!me,v={name,g,city:pick,asr:+$('p-asr').value,meth:$('p-meth').value},old=me?.city||KHI,moved=old.n!==pick.n||old.c!==pick.c||old.a!==pick.a;
- try{const nc=moved?using(v.city,v.asr,v.meth,guess):cfg;if(moved)await col.doc('settings').set(nc);await col.doc('profile').set(v);cfg=nc;applyMe(v);tick();$('prof').close();scrollTo(0,0);const tip=moved&&!lady()?()=>hint(`Jamaat times for ${pick.n} are estimates. Set your masjid’s times.`):null;if(first&&!docs.prefs?.theme){after=tip;side(-1)}else tip?.()}catch(x){$('p-err').textContent='Your profile was not saved. Please try again.'}};
+ try{const nc=moved?using(v.city,v.asr,v.meth,guess):cfg;if(moved)await col.doc('settings').set(nc);await col.doc('profile').set(v);if(first)await col.doc('prefs').set({...docs.prefs,v:10});cfg=nc;applyMe(v);tick();$('prof').close();scrollTo(0,0);if(first)setTimeout(tour,520);else if(moved&&!lady())hint(`Jamaat times for ${pick.n} are estimates. Set your masjid’s times.`)}catch(x){$('p-err').textContent='Your profile was not saved. Please try again.'}};
 function hint(t,b='Set',fn=()=>openSet(cfg)){$('toast-t').textContent=t;$('toast-u').textContent=b;undo=fn;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,12000)}
 const goodMe=v=>v?.name&&/^[mf]$/.test(v.g)&&v.city?.z&&M[v.meth];
 
@@ -546,7 +572,7 @@ let after=null;
 function useTheme(id){tid=id;TH=window.THEMES[id];window.paintTheme(id);drawDials();drawQ();lastMin=-1;tick();$('th-l').querySelectorAll('.th').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))}
 $('th-l').onclick=e=>{const b=e.target.closest('.th');if(!b)return;const id=b.dataset.id,go=()=>useTheme(id);
  tap();root.style.setProperty('--tx',e.clientX+'px');root.style.setProperty('--ty',e.clientY+'px');document.startViewTransition&&!calm.matches?document.startViewTransition(go):go();
- col?.doc('prefs').set({...docs.prefs,theme:id,v:6}).catch(()=>say('The theme was not saved. Please choose it again.'))};
+ col?.doc('prefs').set({...docs.prefs,theme:id,v:10}).catch(()=>say('The theme was not saved. Please choose it again.'))};
 
 // ---- Duas after namaz
 const GR=[['all','After every farz namaz','From Hisn al-Muslim, a well-known collection of masnoon duas.'],['fajr','Also after Fajr',''],['fm','Also after Fajr and Maghrib','']];
@@ -644,13 +670,102 @@ window.onRestore=async text=>{
   note(n?`Restored ${n} mark${n>1?'s':''} from your backup.`:'Everything in that backup is already here.');
  }catch(e){note('The backup could not be restored. Your record is unchanged where it was already marked.')}};
 
+// ---- Salim, the guide
+const words=(el,t)=>{el.replaceChildren(...t.split(' ').flatMap((w,i)=>{const b=document.createElement('span');b.className='wd';b.style.animationDelay=i*32+'ms';b.style.display='inline-block';b.textContent=w;return[b,' ']}));return t.split(' ').length*32+260};
+let tkT={};const act=(el,c,ms)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c);clearTimeout(tkT[el.id+c]);tkT[el.id+c]=setTimeout(()=>el.classList.remove(c),ms)};
+$('co-f').innerHTML=window.salim('gc','0 6 240 236');$('gd-f').innerHTML=window.salim('gh','26 4 188 188');$('gi').innerHTML=window.salim('gi','42 16 156 156');
+// The spotlight glides from place to place; he and his card move out of its way.
+let co=null,hr={x:innerWidth/2,y:innerHeight/2,w:0,h:0,r:24},ha=hr,hb=hr;
+const holeS=new Spring(1,k=>{const L=n=>ha[n]+(hb[n]-ha[n])*k;hr={x:L('x'),y:L('y'),w:Math.max(0,L('w')),h:Math.max(0,L('h')),r:Math.max(0,L('r'))};const z=$('co-h').style;z.transform=`translate(${hr.x}px,${hr.y}px)`;z.width=hr.w+'px';z.height=hr.h+'px';z.borderRadius=hr.r+'px'},.5,.86);
+const boxS=new Spring(0,y=>$('co-b').style.transform=`translateY(${y}px)`,.5,.84);boxS.eps=.3;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function rest(el){let a='',n=0;for(const t0=performance.now();performance.now()-t0<1500;){const q=el.getBoundingClientRect(),b=[q.x,q.y,q.width,q.height].map(Math.round).join();n=b===a?n+1:0;a=b;if(n>4&&!deck.f&&!card.f)break;await wait(30)}return el.getBoundingClientRect()}
+const placeOf=el=>N.contains(el)?-1:U.contains(el)?1:0;
+const spot={rows:()=>document.querySelector('.row.ex')||$('r-Fajr'),clocks:()=>document.querySelector('#home>.card'),bar:()=>document.querySelector('#today .bar'),'th-l':()=>$('th-l').closest('.card'),'hj-p':()=>$('hj-p').closest('.mi')};
+const TOUR=[
+ {big:1,t:()=>'Assalam-o-Alaikum'+(me?.name?', '+me.name:''),x:'I’m Salim. Give me one minute and I’ll show you how everything works.',n:'Show me around'},
+ {s:'clocks',t:'Two clocks',x:()=>`The left one shows the time now. The right one is set to your next ${lady()?'namaz':'jamaat'}, with a countdown below.`},
+ {s:'rows',t:'Mark each namaz',x:'Tap a namaz and choose how you offered it: Jamaat, On time, Qaza or Missed. Its rakaats are here too.'},
+ {s:'bar',t:'Forgot yesterday?',x:'It happens. Use these arrows to go back and mark an earlier day.'},
+ {s:'recb',t:'Your record',x:'Your calendar, totals and any missed namaz to make up are kept here.'},
+ {s:'q-orb',t:'Find the qibla',x:()=>window.WEB?'Tap here for your qibla angle, wherever your city is.':'Tap here for a live compass. It turns green when you face the qibla.'},
+ {s:'all',t:'Listen to the duas',x:'These are the duas after namaz. Tap a loudspeaker to hear one, or listen to them all.'},
+ {s:'th-l',t:'Choose your masjid',x:'Pick a theme you love, from Masjid al-Haram to Faisal Masjid. The whole app changes with it.'},
+ {s:'open-set',t:'Set your jamaat times',x:'These start as estimates. Match them to your own masjid when you can.'},
+ {s:'gi',last:1,t:'I’m always here',x:'Tap me whenever you need help, and drag me anywhere along the side. May Allah accept your namaz.',n:'Done'}];
+const val=v=>typeof v==='function'?v():v;
+async function coStep(i){
+ const c=co;if(!c)return;c.i=i;const st=c.steps[i],me2=++c.k,B=$('co-b');
+ const el=st.s?(spot[st.s]?.()||$(st.s)):null,home=st.s==='gi'?0:el?placeOf(el):0;
+ if(recOn)recd(false);if(pos!==home){if(home===-1)thumbs();side(home)}
+ if(el&&home===0&&!['recb','q-orb','gi'].includes(st.s)){const y=Math.max(0,el.getBoundingClientRect().top+scrollY-(st.s==='clocks'?120:96));scrollTo({top:y,behavior:calm.matches?'auto':'smooth'})}
+ else if(el&&home){const g=home===1?U:N;g.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+g.scrollTop-90),behavior:calm.matches?'auto':'smooth'})}
+ else if(!el||st.s==='gi')scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});
+ root.classList.toggle('last',st.s==='gi');if(st.s==='gi')giHome();
+ B.classList.add('hold');$('co').classList.toggle('big',!!st.big);
+ const talk=words($('co-x'),val(st.x));$('co-t').textContent=val(st.t);$('co-n').textContent=st.n||(c.steps.length===1?'Got it':'Next');$('co-p').hidden=i===0||c.steps.length===1;$('co-s').hidden=!!st.last||c.steps.length===1;$('co-d').hidden=c.steps.length===1;
+ $('co-d').replaceChildren(...($('co-d').children.length===c.steps.length?$('co-d').children:c.steps.map(()=>document.createElement('i'))));requestAnimationFrame(()=>[...$('co-d').children].forEach((d,k)=>d.classList.toggle('ok',k<=i)));
+ act($('co-f'),'talk',talk);if(st.big||st.last)act($('co-f'),'wave',3200);if(st.big)setTimeout(()=>co===c&&act($('co-f'),'peek',1100),1500);
+ let q=null;if(el){q=await rest(el);if(co!==c||me2!==c.k)return}
+ const H=B.offsetHeight,vh=innerHeight,pad=st.s==='gi'?4:8;let y;
+ if(!q){ha=hr;hb={x:innerWidth/2,y:vh*.42,w:0,h:0,r:0};y=Math.max(10,(vh-H)/2-6)}
+ else{let top=Math.max(8,q.top-pad),bot=Math.min(vh-8,q.bottom+pad),low=vh-bot>=top||bot-top>vh*.42;y=low?vh-H-16:12;
+  // A tall place gives way to the card rather than being hidden by it.
+  if(low)bot=Math.min(bot,Math.max(top+70,y-16));else top=Math.max(top,Math.min(bot-60,y+H+14));
+  const l=Math.max(6,q.left-pad),rt=Math.min(innerWidth-6,q.right+pad),br=parseFloat(getComputedStyle(el).borderTopLeftRadius)||20;ha=hr;hb={x:l,y:top,w:rt-l,h:bot-top,r:Math.min((bot-top)/2,st.s==='gi'?40:Math.max(16,Math.min(34,br+pad)))}}
+ $('co-h').classList.toggle('none',!q);holeS.x=0;holeS.go(1,0);c.shown?boxS.go(y):(boxS.set(y+140),boxS.go(y));c.shown=true;
+}
+function coach(steps){if(co)return;hush();qiblaOff();if($('toast'))$('toast').hidden=true;co={steps,i:0,k:0};hr={x:innerWidth/2,y:innerHeight*.42,w:0,h:0,r:0};holeS.set(1);boxS.set(innerHeight);$('co').inert=false;root.classList.add('coach');still();coStep(0);$('co-n').focus({preventScroll:true})}
+function tour(){if(!me)return;if(pos)side(0);coach(TOUR)}
+function coEnd(home=true){if(!co)return;const all=co.steps===TOUR;co=null;holeS.stop();boxS.go(innerHeight+40);$('co').inert=true;root.classList.remove('coach','last');still();if(all&&home&&pos)side(0);giShow()}
+window.coachOff=()=>co?(co.i>0&&co.steps.length>1?coStep(co.i-1):coEnd(),true):false;
+$('co-n').onclick=()=>{if(!co)return;tap();co.i<co.steps.length-1?coStep(co.i+1):coEnd()};$('co-p').onclick=()=>{tap();coStep(co.i-1)};$('co-s').onclick=()=>{tap();coEnd()};
+for(const t of['touchstart','touchmove'])$('co').addEventListener(t,e=>e.stopPropagation(),{passive:true});
+$('co').addEventListener('keydown',e=>{if(e.key==='Escape')coEnd()});addEventListener('resize',()=>{if(co)coStep(co.i);giHome()});
+
+// His button waits half out of sight at the side; it can be dragged and goes to the nearer edge.
+const G=$('gi');let gs=(()=>{try{const v=JSON.parse(localStorage.getItem('guide'));return v&&Number.isFinite(v.y)?v:null}catch{return null}})()||{s:1,y:.37},gq=0;
+const gx=new Spring(0,()=>gp(),.42,.72),gy=new Spring(0,()=>gp(),.42,.85);gx.eps=gy.eps=.3;function gp(){G.style.transform=`translate(${gx.x}px,${gy.x}px)`}
+const giX=()=>gs.s>0?innerWidth-60+(co?-6:gq?34:12):(co?6:gq?-34:-12);
+function giHome(v=0,w=0){gx.go(giX(),v);gy.go(Math.max(70,Math.min(innerHeight-190,gs.y*innerHeight)),w)}
+function giShow(){if(me){G.classList.remove('off');giHome()}}
+{let q;const tuck=()=>{if(!gq){gq=1;giHome()}clearTimeout(q);q=setTimeout(()=>{gq=0;giHome()},1100)};for(const t of[window,U,N])t.addEventListener('scroll',tuck,{passive:true})}
+{let d=null;G.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,a:gx.x,b:gy.x,on:false,tx:new Track,ty:new Track};G.setPointerCapture(e.pointerId)});
+G.addEventListener('pointermove',e=>{if(!d)return;const x=e.clientX-d.x,y=e.clientY-d.y;if(!d.on&&Math.hypot(x,y)<7)return;d.on=true;d.tx.add(e.clientX,e.timeStamp);d.ty.add(e.clientY,e.timeStamp);gx.stop();gy.stop();gx.x=d.a+x;gy.x=d.b+y;gp()});
+const up=e=>{if(!d)return;const o=d;d=null;if(!o.on)return;const v=o.tx.speed(e.timeStamp),w=o.ty.speed(e.timeStamp);G._drag=performance.now();gs={s:land(gx.x,v)+30>innerWidth/2?1:-1,y:Math.max(.08,Math.min(.78,land(gy.x,w)/innerHeight))};try{localStorage.setItem('guide',JSON.stringify(gs))}catch{}tap();giHome(v,w)};
+G.addEventListener('pointerup',up);G.addEventListener('pointercancel',up);G.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
+G.onclick=()=>{if(performance.now()-(G._drag||-1e4)<350||co)return;tap();openGuide()}}
+
+// The help sheet: tap a question or ask your own.
+const GT=window.GUIDE.T,byId=id=>GT.find(t=>t.id===id);
+const put=(cls,...k)=>{const d=document.createElement('div');d.className=cls;d.append(...k);$('gd-l').append(d);enter([d],{y:18,ms:480});$('gd-l').scrollTo({top:1e6,behavior:calm.matches?'auto':'smooth'});return d};
+const btn=(t,f,c='')=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.className=c;b.onclick=()=>{tap();f()};return b};
+const chips=l=>put('qs',...l.map(t=>btn(t.t,()=>{put('sb me',t.t);answer(t)})));
+let gB=0;
+async function speak(text,extra){const k=++gB,d=put('sb dt',...[1,2,3].map(()=>document.createElement('i')));await wait(calm.matches?0:480);if(k!==gB){d.remove();return}d.remove();const p=document.createElement('span');const b=put('sb',p);act($('gd-f'),'talk',words(p,text));if(extra)b.append(document.createElement('br'),extra);$('gd-l').scrollTo({top:1e6,behavior:'smooth'})}
+async function answer(t){
+ if(t.tour){$('gd').close();return setTimeout(tour,420)}
+ const show=()=>{$('gd').close();setTimeout(()=>coach([{s:t.s,t:t.t,x:t.a,last:1}]),420)};
+ await speak(val(t.a),t.s?btn(t.id==='suggest'||t.id==='remind'?'Write to the developer':'Show me',t.s==='open-sg'?()=>{$('gd').close();setTimeout(openSg,420)}:show,'gold'):null)}
+async function reply(q){
+ const f=q.toLowerCase();if(/^(salam|salaam|assalam|aslam|asalam|hi|hello|hey)\b/.test(f)&&f.split(' ').length<5){act($('gd-f'),'wave',2200);await speak('Wa alaikum assalam! What would you like to know about the app?');return chips(window.GUIDE.first.slice(1,5).map(byId))}
+ if(/\b(thanks|thank|shukriya|jazak\w*)\b/.test(f))return speak('Wa iyyakum. I’m here whenever you need me.');
+ const a=window.askSalim(q);
+ if(a.fatwa)return speak('That’s a question for a scholar you trust. I only know my way around this app.');
+ if(!a.list.length){await speak('I don’t have an answer for that. I only know this app. You can send your question to the developer.',btn('Write to the developer',()=>{$('gd').close();setTimeout(()=>{openSg();$('sg-t').value=q},420)},'gold'));return}
+ await answer(a.list[0]);if(!a.list[0].tour&&a.list.length>1)chips(a.list.slice(1))}
+function openGuide(){hush();gB++;$('gd-l').replaceChildren();$('gd-i').value='';$('gd').showModal();act($('gd-f'),'wave',2600);
+ const near=pos===1?['duas','quiet','count']:pos===-1?['theme','jamaat','hijri']:[],l=[...new Set([...near,...window.GUIDE.first])].slice(0,8);
+ const p=document.createElement('span');put('sb',p);act($('gd-f'),'talk',words(p,`Salam, ${me.name}. What can I help you with?`));chips(l.map(byId))}
+$('gd-x').onclick=()=>$('gd').close();$('gd-q').onsubmit=e=>{e.preventDefault();const q=$('gd-i').value.trim();if(!q)return;$('gd-i').value='';put('sb me',q);reply(q)};
+
 // ---- Suggestions, emailed through Web3Forms. The key is public by design and shows no address.
 const KEY='a79d0134-e54a-409b-90bf-e9da4786bace',sgLoad=()=>{try{const v=JSON.parse(localStorage.getItem('sent'));return Array.isArray(v)?v:[]}catch{return[]}},sgSave=()=>{try{localStorage.setItem('sent',JSON.stringify(sent))}catch{}};
 let sent=sgLoad(),kind='Idea',busy=null;
 const setKind=k=>{kind=k;document.querySelectorAll('#sg-k button').forEach((b,i)=>{b.setAttribute('aria-pressed',b.dataset.k===k);if(b.dataset.k===k)$('sg-k').style.setProperty('--at',i)})};setKind('Idea');
 $('sg-k').onclick=e=>{const b=e.target.closest('button');if(b)setKind(b.dataset.k)};
 function sgPaint(){$('sg-old').hidden=!sent.length;$('sg-list').replaceChildren(...sent.slice().reverse().map(x=>{const d=document.createElement('div'),p=document.createElement('p'),m=document.createElement('small');p.textContent=x.text;m.textContent=x.kind+', '+new Date(x.at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+(x.wait?', waiting to send':'');d.append(p,m);return d}))}
-async function sgPost(x){const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Namaz app: new '+x.kind.toLowerCase(),from_name:'Namaz app',type:x.kind,message:x.text,name:x.name||'Not given',contact:x.contact||'Not given',app:window.WEB?'iPhone or web, 9':'Android 9'})}),j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw Error('refused')}finally{clearTimeout(t)}}
+async function sgPost(x){const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Namaz app: new '+x.kind.toLowerCase(),from_name:'Namaz app',type:x.kind,message:x.text,name:x.name||'Not given',contact:x.contact||'Not given',app:window.WEB?'iPhone or web, 10':'Android 10'})}),j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw Error('refused')}finally{clearTimeout(t)}}
 // One run at a time; a message sent meanwhile is picked up by the same run.
 function flush(){return busy??=(async()=>{try{for(let x;x=sent.find(x=>x.wait);){await sgPost(x);delete x.wait;sgSave()}}catch{}finally{busy=null;sgPaint()}})()}
 const openSg=()=>{$('sg-n').value||=me?.name||'';$('sg-say').textContent='';sgPaint();$('sg').showModal();$('sg').scrollTop=0;document.activeElement?.blur()};
@@ -675,7 +790,7 @@ async function connect(){
  col=db.collection('data/users/'+id);
  col.onSnapshot(s=>{
   docs={};for(const x of s.docs){if(x.id==='settings'){const v=x.data();if(goodCfg(v))cfg=v}else if(x.id==='profile'){const v=x.data();if(!me&&goodMe(v))applyMe(v)}else{docs[x.id]=x.data();if(x.id==='prefs'&&Number.isInteger(docs.prefs?.hj))hadj=docs.prefs.hj}}
-  if(!s.metadata.fromCache){clearTimeout(slow);if(!ready){ready=true;say('');welcome();if(!me)openProf();else if(!(docs.prefs?.v>=6)){hint('Swipe right for the menu, left for duas. Tap a namaz to see its rakaats.','OK',()=>{});col.doc('prefs').set({...docs.prefs,v:6}).catch(()=>{})}}}
+  if(!s.metadata.fromCache){clearTimeout(slow);if(!ready){ready=true;say('');welcome();setTimeout(()=>{if(!co)giShow()},1500);if(!me)openProf();else if(!(docs.prefs?.v>=10)){setTimeout(()=>{if(!document.querySelector('dialog[open]')&&!pos)hint('Meet Salim, your new guide. Want a quick look around?','Show me',tour)},1700);col.doc('prefs').set({...docs.prefs,v:10}).catch(()=>{})}}}
   lastMin=-1;tick();
  },()=>{clearTimeout(slow);ready=false;say('Your record is not available right now. Close and reopen the page.');paint()});
 }
