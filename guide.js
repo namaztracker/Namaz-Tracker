@@ -58,7 +58,22 @@ const T=[
 {id:'update',t:'Update the app',w:'update upgrade version latest new install download',a:()=>window.WEB?'The app updates by itself when you open it with internet. Your record stays.':'Download the new version from the app’s page and install it over this one. Don’t uninstall first, so your record stays.'},
 {id:'private',t:'Is my record private?',w:'private privacy data secure security account who see share sent information safe login password',a:'Yes. Your name, city and namaz record stay on this phone. Only a suggestion you choose to send leaves it.'},
 {id:'suggest',t:'Send a suggestion',w:'suggest suggestion idea feedback problem bug report contact developer complaint request feature',a:'I’d be glad to pass it on. Tap here to write to the developer.',s:'open-sg'}];
-window.GUIDE={T,first:['tour','mark','past','jamaat','qibla','duas','owe','backup']};
+const TOUR=[
+ {big:1,t:(l,n)=>'Assalam-o-Alaikum'+(n?', '+n:''),v:'Assalam-o-Alaikum! I’m Salim. Give me one minute and I’ll show you how everything works.',x:'I’m Salim. Give me one minute and I’ll show you how everything works.',n:'Show me around'},
+ {s:'clocks',t:'Two clocks',x:l=>`The left one shows the time now. The right one is set to your next ${l?'namaz':'jamaat'}, with a countdown below.`},
+ {s:'rows',t:'Mark each namaz',x:'Tap a namaz and choose how you offered it: Jamaat, On time, Qaza or Missed. Its rakaats are here too.'},
+ {s:'bar',t:'Forgot yesterday?',x:'It happens. Use these arrows to go back and mark an earlier day.'},
+ {s:'recb',t:'Your record',x:'Your calendar, totals and any missed namaz to make up are kept here.'},
+ {s:'q-orb',t:'Find the qibla',x:()=>window.WEB?'Tap here for your qibla angle, wherever your city is.':'Tap here for a live compass. It turns green when you face the qibla.'},
+ {s:'all',t:'Listen to the duas',x:'These are the duas after namaz. Tap a loudspeaker to hear one, or listen to them all.'},
+ {s:'th-l',t:'Choose your masjid',x:'Pick a theme you love, from Masjid al-Haram to Faisal Masjid. The whole app changes with it.'},
+ {s:'open-set',t:'Set your jamaat times',x:'These start as estimates. Match them to your own masjid when you can.'},
+ {s:'gi',last:1,t:'I’m always here',x:'Tap me whenever you need help, and drag me anywhere along the side. May Allah accept your namaz.',n:'Done'}];
+// His fixed replies.
+const SAY={intro:'I’m Salim, your guide. Tell me a little about you, and I’ll set your namaz times. This stays on your phone.',hi:'Salam! What can I help you with?',salam:'Wa alaikum assalam! What would you like to know about the app?',thanks:'Wa iyyakum. I’m here whenever you need me.',fatwa:'That’s a question for a scholar you trust. I only know my way around this app.',none:'I don’t have an answer for that. I only know this app. You can send your question to the developer.'};
+// A short name for a line, used to find its recording.
+window.lineKey=t=>{let h=2166136261;for(const c of t){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
+window.GUIDE={T,tour:TOUR,SAY,first:['tour','mark','past','jamaat','qibla','duas','owe','backup']};
 const flat=s=>s.toLowerCase().replace(/[’'`]/g,'').replace(/[^a-z0-9]+/g,' ').trim(),stop=new Set('a an the i my me is it to of in on for do does can how what where when why and or be you your with this that app from at have has are am will would should please want need if so not'.split(' '));
 const near=(a,b)=>{if(a===b)return 1;if(a.length>3&&b.length>3&&(a.startsWith(b)||b.startsWith(a)))return .8;if(Math.abs(a.length-b.length)>1||a.length<5)return 0;let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return 0;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return .7};
 // The best answers to a question. Rulings are not his to give.
