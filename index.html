@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Namaz Tracker</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0d3528"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Namaz Tracker"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+@font-face{font-family:Marcellus;src:url(marcellus.woff2)}@font-face{font-family:Figtree;src:url(figtree.woff2);font-weight:300 900}
+:root{color-scheme:dark;--bg:#0a1a14;--deep:#060f0b;--field:#0d3528;--gold:#d9b969;--goldhi:#f1dda4;--golddeep:#8c6f2e;--ink:#f3e9cf;--soft:#c0baa4;--line:#d9b96940;--j:#d9b969;--t:#86cfa8;--q:#e6a05a;--m:#ea8f8f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;padding-top:env(safe-area-inset-top);background:#0d3528;display:flex;flex-direction:column;overflow:hidden;background-color:#0d3528;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;}
+h1,h2,.serif{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:26px}p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);background:none;border-radius:12px;cursor:pointer;padding:0 14px}
+button:disabled{cursor:default;opacity:.38}
+:focus-visible{outline:2px solid var(--goldhi);outline-offset:2px}
+.in{max-width:1080px;margin:auto;padding:0 max(16px,4vw)}
+.num{font-variant-numeric:tabular-nums}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#pages{background:var(--bg);flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+#pages::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;height:100%;overflow:hidden auto;scroll-snap-align:start;scroll-snap-stop:always;overscroll-behavior-y:contain}
+.back{display:flex;padding-top:14px;margin-bottom:18px}.back.r{justify-content:flex-end}
+.back button{border-color:var(--gold);color:var(--gold);border-radius:22px;font-weight:600}
+nav{display:grid;grid-template-columns:repeat(4,1fr);background:var(--deep);border-top:1px solid var(--line);padding:5px 6px max(5px,env(safe-area-inset-bottom))}
+nav button{border:0;padding:4px 0;font-size:13px;color:var(--soft);display:grid;justify-items:center;gap:2px}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=page]{color:var(--gold);font-weight:700}
+</style>
+<div id="add" hidden style="background:var(--gold);color:#10201a;padding:10px 16px;display:flex;gap:12px;align-items:center;font-size:15px"><span style="flex:1">To install: in Safari, tap Share, then Add to Home Screen. Do this before you start marking.</span><button id="add-x" style="border-color:#10201a">Hide</button></div>
+<main id="pages">
+<section class="page" id="p-calendar" aria-label="Calendar"><div class="in"><div class="back r"><button data-p="1">Back to Today ›</button></div><div class="bar"><button id="mprev" aria-label="Previous month">‹</button><h2 id="mname"></h2><button id="mnext" aria-label="Next month">›</button></div><div class="cal" id="cal"></div><p class="muted" style="text-align:center;margin-top:18px">Tap a day to open and mark it.</p></div></section>
+<section class="page" id="p-today" aria-label="Today">
+<style>
+.hero{background:linear-gradient(#0d3528,#0a1a14);padding:14px 0 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top h1{font-size:clamp(24px,6vw,34px)}.top p{color:var(--soft);font-size:14px}
+.dials{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,5vw,56px);max-width:660px;margin:18px auto 14px}
+.dials figure{margin:0;text-align:center}.dials svg{display:block;width:100%;height:auto}
+figcaption{margin-top:6px;color:var(--soft);font-size:14px}
+.next{text-align:center}.next b{font:400 clamp(25px,7vw,36px)/1.15 Marcellus,Georgia,serif;display:block}
+.next b span{color:var(--gold)}.next p{color:var(--soft)}
+</style>
+<header class="hero"><div class="in">
+ <div class="top"><div><h1 id="hello">Namaz tracker</h1><p id="date"></p></div><button id="open-set">Settings</button></div>
+ <div class="dials">
+  <figure><svg id="d-now" viewBox="0 0 200 200" role="img" aria-label="Time now"></svg><figcaption>Now</figcaption></figure>
+  <figure><svg id="d-next" viewBox="0 0 200 200" role="img" aria-label="Next jamaat"></svg><figcaption>Next jamaat</figcaption></figure>
+ </div>
+ <div class="next"><b><i id="n-name" style="font-style:normal"></i> <span id="n-time" class="num"></span></b><p id="n-left" class="num"></p></div>
+</div></header>
+
+<style>
+.day{padding:22px 0 30px}
+.bar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;text-align:center}
+.bar button{padding:0;font-size:24px;line-height:1;color:var(--gold)}
+.bar p{color:var(--soft);font-size:14px}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:14px 0 6px}
+.cell{padding:7px 0 9px;border-color:transparent;line-height:1.25;font-size:13px;color:var(--soft)}
+.cell b{display:block;font-size:17px;font-weight:600;color:var(--ink)}
+.cell[aria-pressed=true]{background:var(--field);border-color:var(--gold)}
+.dots{display:flex;justify-content:center;gap:2px;margin-top:5px}
+.dots i{width:5px;height:5px;border-radius:50%;background:#f3e9cf2e}
+.j{--c:var(--j)}.t{--c:var(--t)}.q{--c:var(--q)}.m{--c:var(--m)}
+.dots i[class]{background:var(--c)}
+.status{color:var(--goldhi);font-size:14px;text-align:center;padding:6px 0}
+.row{padding:14px 0;border-top:1px solid var(--line)}
+.row.on{background:#d9b96917;box-shadow:0 0 0 100vmax #d9b96917;clip-path:inset(0 -100vmax)}
+.row>div:first-child{display:flex;align-items:baseline;gap:12px;margin-bottom:9px}
+.row h3{font:400 21px/1.2 Marcellus,Georgia,serif;margin:0;flex:1}
+.row span{color:var(--soft);font-size:14px}.row span b{color:var(--ink);font-size:16px;font-weight:600}
+.row.on h3,.row.on span b{color:var(--gold)}
+.marks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.marks button{padding:0;font-size:14px;font-weight:500;border-radius:22px;color:var(--soft)}
+.marks button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#10201a;font-weight:700}
+.sun{color:var(--soft);font-size:14px;padding:9px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between}
+@media(min-width:760px){.row{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center}.row>div:first-child{margin:0}}
+</style>
+<section class="day"><div class="in">
+ <div class="bar"><button id="prev" aria-label="Previous day">‹</button><div><h2 id="d-name"></h2><p id="d-sub"></p></div><button id="next" aria-label="Next day">›</button></div>
+ <div class="strip" id="strip"></div>
+ <p class="status" id="status" role="status"></p>
+ <div id="rows"></div>
+</div></section>
+</section>
+
+<style>
+.rec{background:var(--field);padding:0 0 30px}
+.head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:22px}
+.seg button{border:0;border-radius:22px;font-size:14px}.seg button[aria-pressed=true]{background:var(--gold);color:#10201a;font-weight:700}
+.big{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0 8px}
+.big div{font-size:14px;color:var(--soft)}.big b{display:block;font:600 clamp(32px,9vw,50px)/1.1 Figtree,sans-serif;color:var(--c)}
+.note{color:var(--soft);font-size:15px;margin-bottom:18px}
+.pb{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:center;margin:9px 0;font-size:15px}
+.track{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#00000038}
+.track i{background:var(--c)}
+.low{padding-block:28px 40px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:12px;text-align:center}
+.cal small{font-size:13px;color:var(--soft)}.cal .cell b{font-size:15px;font-weight:500}
+.owe{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:9px 0}.owe p{flex:1}
+.owe small{display:block;color:var(--soft);font-size:14px}.owe button{color:var(--gold)}
+.muted{color:var(--soft);margin:8px 0 14px}
+</style>
+<section class="page" id="p-record" aria-label="Record"><div class="rec"><div class="in"><div class="back"><button data-p="1">‹ Back to Today</button></div>
+ <div class="head"><h2>Your record</h2><div class="seg" id="seg"><button data-r="7">7 days</button><button data-r="30">30 days</button><button data-r="0">All</button></div></div>
+ <div class="big" id="big"></div><p class="note" id="note"></p><div id="per"></div>
+</div></div><div class="in low"><h2>To make up</h2><p class="muted" id="owe-n"></p><div id="owe"></div></div></section>
+
+<style>
+#idea textarea,#idea input{display:block;width:100%;margin:6px 0 16px;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px}
+#idea textarea{min-height:130px;resize:vertical}
+#idea .seg{width:max-content;max-width:100%;margin:6px 0 16px}
+.msg{border-top:1px solid var(--line);padding:13px 0;display:flex;gap:12px;align-items:flex-start}.msg>div{flex:1}
+.msg p{white-space:pre-wrap;overflow-wrap:anywhere}.msg small{color:var(--soft);font-size:14px}.msg.done p{color:var(--soft);text-decoration:line-through}
+.box{margin-top:34px}#i-say{color:var(--goldhi);margin-top:12px}
+</style>
+<section class="page" id="p-suggestions" aria-label="Suggestions"><div class="in" style="max-width:640px;padding-bottom:40px"><div class="back"><button data-p="1">‹ Back to Today</button></div>
+ <h2>Suggest an improvement</h2><p class="muted">Tell us what to add, change or fix. It goes to the app’s developer by email, through the Web3Forms service. Other users never see it.</p>
+ <form id="idea"><span id="k-l">What is it?</span><div class="seg" id="kind" role="group" aria-labelledby="k-l"><button type="button" data-k="Idea">Idea</button><button type="button" data-k="Problem">Problem</button><button type="button" data-k="Other">Other</button></div>
+ <label for="i-text">Your suggestion</label><textarea id="i-text" maxlength="1000" required></textarea>
+ <label for="i-name">Name (optional)</label><input id="i-name" maxlength="60" autocomplete="name">
+ <label for="i-contact">Email or WhatsApp, if you want a reply (optional)</label><input id="i-contact" maxlength="80">
+ <button class="gold" id="i-send">Send suggestion</button><p id="i-say" role="status"></p></form>
+ <div class="box" id="mine-box" hidden><h2>Sent by you</h2><div id="mine"></div></div>
+</div></section>
+</main>
+<nav aria-label="Pages"><button data-p="0"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Calendar</button><button data-p="1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>Today</button><button data-p="2"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Record</button><button data-p="3"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Suggest</button></nav>
+
+<style>
+dialog{border:1px solid var(--gold);border-radius:20px;background:var(--bg);color:var(--ink);width:min(420px,calc(100vw - 32px));padding:22px}
+dialog::backdrop{background:#000a}
+dialog label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0}
+dialog{max-height:calc(100% - 32px);overflow-y:auto}dialog h3{font:400 20px/1.2 Marcellus,Georgia,serif;color:var(--gold);margin:20px 0 4px}dialog label{min-height:48px}details{margin-top:18px}summary{min-height:44px;color:var(--gold);cursor:pointer;padding-top:10px}dialog input[type=checkbox]{width:26px;min-height:26px;accent-color:var(--gold)}
+dialog select{font:inherit;color:inherit}dialog input,dialog select{width:150px;min-height:44px;font-size:16px;background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:0 10px}
+.act{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}.gold{background:var(--gold);color:#10201a;font-weight:700}
+#toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:var(--ink);color:#10201a;border-radius:14px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 32px)}
+#toast button{border:0;font-weight:700}
+</style>
+<dialog id="set" aria-labelledby="set-h"><form id="set-f"><h2 id="set-h">Settings</h2><p class="muted" id="set-p"></p>
+ <h3>Your profile</h3>
+ <label>Name (optional)<input id="s-name" maxlength="40" autocomplete="name"></label><label>City<select id="s-city"></select></label>
+ <h3>Your masjid's jamaat times</h3>
+ <label>Fajr<input type="time" id="s-Fajr" required></label><label>Dhuhr<input type="time" id="s-Dhuhr" required></label><label>Jumu'ah<input type="time" id="s-Jumuah" required></label><label>Asr<input type="time" id="s-Asr" required></label><label>Maghrib, minutes after azan<input type="number" id="s-Maghrib" min="0" max="30" required></label><label>Isha<input type="time" id="s-Isha" required></label>
+ <div hidden> 
+ <label>At azan time<input type="checkbox" id="s-nAzan"></label><label>Before jamaat<select id="s-nJam"><option value="0">Off</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option></select></label>
+</div>
+ <button type="button" id="exact" hidden>Allow on-time reminders</button>
+ <details><summary>Azan calculation</summary>
+ <label>Method<select id="s-method"><option value="karachi">Karachi University</option><option value="mwl">Muslim World League</option><option value="jafari">Jafari (Shia)</option></select></label>
+ <label>Asr<select id="s-asr"><option value="2">Hanafi</option><option value="1">Shafi, Maliki, Hanbali</option></select></label>
+ <p class="muted">Add or take away minutes to match your local calendar.</p><label>Fajr<input type="number" id="a-j-Fajr" min="-30" max="30" value="0" required></label><label>Dhuhr<input type="number" id="a-j-Dhuhr" min="-30" max="30" value="0" required></label><label>Asr<input type="number" id="a-j-Asr" min="-30" max="30" value="0" required></label><label>Maghrib<input type="number" id="a-j-Maghrib" min="-30" max="30" value="0" required></label><label>Isha<input type="number" id="a-j-Isha" min="-30" max="30" value="0" required></label></details>
+ <p class="muted">Azan times are calculated and can differ from your masjid by a minute or two. Your profile and marks stay on this phone. Deleting the app or clearing Safari’s website data deletes them.</p>
+ <div class="act"><button type="button" id="set-x">Cancel</button><button class="gold" id="set-ok">Save</button></div></form></dialog>
+<div id="toast" role="status" hidden><span id="toast-t"></span><button id="toast-u">Undo</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),DAY=864e5,OFF=5*36e5,rad=Math.PI/180;
+const P=['Fajr','Dhuhr','Asr','Maghrib','Isha'],ST={j:'Jamaat',t:'On time',q:'Qaza',m:'Missed'},KS=Object.keys(ST);
+const CITY={Karachi:[24.8607,67.0011],Lahore:[31.5204,74.3587],Islamabad:[33.6844,73.0479],Rawalpindi:[33.5651,73.0169],Faisalabad:[31.4504,73.135],Multan:[30.1575,71.5249],Peshawar:[34.0151,71.5249],Quetta:[30.1798,66.975],Hyderabad:[25.396,68.3578],Gujranwala:[32.1877,74.1945],Sialkot:[32.4945,74.5229],Gujrat:[32.5731,74.1005],Sargodha:[32.0836,72.6711],Bahawalpur:[29.3956,71.6836],Sukkur:[27.7052,68.8574],Larkana:[27.558,68.212],Nawabshah:[26.2442,68.41],'Mirpur Khas':[25.5276,69.0125],'Rahim Yar Khan':[28.4202,70.2952],'Dera Ghazi Khan':[30.0561,70.6348],'Dera Ismail Khan':[31.8313,70.9017],Sahiwal:[30.6682,73.1114],Jhelum:[32.9405,73.7276],Abbottabad:[34.1688,73.2215],Mardan:[34.1986,72.0404],Swat:[34.7717,72.3602],Muzaffarabad:[34.37,73.4711],Mirpur:[33.1478,73.7519],Gilgit:[35.9208,74.3144],Skardu:[35.2971,75.6333],Gwadar:[25.1216,62.3254],Turbat:[26.0031,63.0544],Khuzdar:[27.8119,66.611],Chitral:[35.8518,71.7864]};
+const METHOD={karachi:[18,18,.833],mwl:[18,17,.833],jafari:[16,14,4]};
+const NEW={name:'',city:'Karachi',method:'karachi',asr:'2',Fajr:'06:25',Dhuhr:'13:30',Jumuah:'13:30',Asr:'16:30',Maghrib:2,Isha:'19:30',nAzan:false,nJam:'0',adj:{}};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+let cfg={...NEW,...load('cfg',{})};if(!CITY[cfg.city])cfg.city='Karachi';if(!METHOD[cfg.method])cfg.method='karachi';
+// Days are whole numbers counted in Karachi time.
+const today=()=>Math.floor((Date.now()+OFF)/DAY),D=d=>new Date(d*DAY);
+const df=(d,o)=>D(d).toLocaleDateString('en-GB',{...o,timeZone:'UTC'});
+const clock=ms=>new Date(ms+OFF).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'UTC'});
+const fri=d=>D(d).getUTCDay()===5,label=(n,d)=>n==='Dhuhr'&&fri(d)?"Jumu'ah":n;
+
+// Sun position, by city and method.
+const mod=(a,b)=>((a%b)+b)%b;let memo={};
+function times(day){
+ if(memo[day])return memo[day];
+ const[LAT,LNG]=CITY[cfg.city],[fa,ia,ma]=METHOD[cfg.method];
+ const d=day+2440587.5+(12-LNG/15)/24-2451545,g=(357.529+.98560028*d)*rad,q=280.459+.98564736*d;
+ const L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*rad,e=(23.439-.00000036*d)*rad;
+ const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/rad/15,eq=mod(q/15-mod(ra,24)+12,24)-12,dec=Math.asin(Math.sin(e)*Math.sin(L)),la=LAT*rad;
+ const noon=12-LNG/15-eq,span=a=>Math.acos((Math.sin(a)-Math.sin(dec)*Math.sin(la))/(Math.cos(dec)*Math.cos(la)))/rad/15;
+ const ms=(h,n)=>day*DAY+(Math.round(h*60)+(+cfg.adj[n]||0))*6e4;
+ return memo[day]={Fajr:ms(noon-span(-fa*rad),'Fajr'),Sunrise:ms(noon-span(-.833*rad)),Dhuhr:ms(noon+1/60,'Dhuhr'),Asr:ms(noon+span(Math.atan(1/(+cfg.asr+Math.tan(Math.abs(la-dec))))),'Asr'),Maghrib:ms(noon+span(-ma*rad),'Maghrib'),Isha:ms(noon+span(-ia*rad),'Isha')};
+}
+function jamaat(n,day){
+ const a=times(day)[n];if(n==='Maghrib')return a+cfg.Maghrib*6e4;
+ const [h,m]=cfg[n==='Dhuhr'&&fri(day)?'Jumuah':n].split(':').map(Number);
+ return Math.max(a,day*DAY-OFF+(h*60+m)*6e4);
+}
+function upcoming(){const t=today(),now=Date.now();for(const d of[t,t+1])for(const n of P){const at=jamaat(n,d);if(at>now)return{n,d,at}}}
+
+// ---- Dials
+const pt=(a,r)=>[100+r*Math.sin(a),100-r*Math.cos(a)].map(v=>v.toFixed(1)).join(' ');
+const TAU=2*Math.PI,ticks=(n,r1,r2,skip)=>Array.from({length:n},(_,i)=>skip&&skip(i)?'':`M${pt(i/n*TAU,r1)}L${pt(i/n*TAU,r2)}`).join('');
+const hand=(id,len,w,a,b)=>`<g id="${id}"><path d="M102 ${102+len*.16}L${102+w} 102L102 ${102-len}L${102-w} 102Z" fill="#0006"/><path d="M100 ${100+len*.16}L${100-w} 100L100 ${100-len}Z" fill="${a}"/><path d="M100 ${100+len*.16}L${100+w} 100L100 ${100-len}Z" fill="${b}"/></g>`;
+const face=k=>`<defs><radialGradient id="${k}g"><stop stop-color="#2a7d60"/><stop offset="1" stop-color="#0a2a20"/></radialGradient><linearGradient id="${k}b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6e6b4"/><stop offset=".5" stop-color="#b8924a"/><stop offset="1" stop-color="#ecd08a"/></linearGradient></defs>
+<circle cx="100" cy="100" r="99" fill="#8c6f2e"/><circle cx="100" cy="100" r="97" fill="url(#${k}b)"/><path d="${ticks(72,96,84)}" stroke="#7a5f26" stroke-width="1.6" opacity=".6"/>
+<circle cx="100" cy="100" r="83" fill="#060f0b"/><circle cx="100" cy="100" r="81" fill="url(#${k}g)"/><path d="${ticks(60,10,78)}" stroke="#f3e9cf" stroke-width=".5" opacity=".09"/>
+<path d="${ticks(60,79,75,i=>i%5===0)}" stroke="#f3e9cf" stroke-width="1" opacity=".55"/>
+<path d="${ticks(12,75,61,i=>!i)}M95 25V40M105 25V40" stroke="#0007" stroke-width="5" transform="translate(1.3 1.3)"/><path d="${ticks(12,75,61,i=>!i)}M95 25V40M105 25V40" stroke="#e3c678" stroke-width="4.6"/>`;
+const cap='<circle cx="100" cy="100" r="6" fill="#8c6f2e"/><circle cx="100" cy="100" r="4.6" fill="#e3c678"/><circle cx="100" cy="100" r="1.6" fill="#060f0b"/>';
+$('d-now').innerHTML=face('a')+'<g id="moon"></g>'+hand('nh',45,6,'#fff7e0','#bdb49c')+hand('nm',69,4.4,'#fff7e0','#bdb49c')+'<g id="ns"><path d="M100 118V28" stroke="#f1dda4" stroke-width="1.4"/><circle cx="100" cy="113" r="3.4" fill="#f1dda4"/></g>'+cap;
+$('d-next').innerHTML=face('b')+'<path id="arc" fill="none" stroke="#f1dda4" stroke-width="4" stroke-linecap="round" opacity=".6"/><g id="gems"></g>'+hand('xh',45,6,'#f6e6b4','#94762f')+hand('xm',69,4.4,'#f6e6b4','#94762f')+cap;
+const rot=(id,deg)=>$(id).setAttribute('transform',`rotate(${deg} 100 100)`),h12=ms=>mod((ms+OFF)/36e5,12)/12*TAU;
+const setHands=(h,m,ms)=>{rot(h,h12(ms)/rad);rot(m,mod((ms+OFF)/6e4,60)*6)};
+
+let lastMin=-1;
+function tick(){
+ const now=Date.now(),u=upcoming(),left=Math.max(0,Math.floor((u.at-now)/1000)),two=v=>String(v).padStart(2,'0');
+ setHands('nh','nm',now);rot('ns',Math.floor(now/1000)%60*6);
+ $('n-left').textContent='in '+Math.floor(left/3600)+':'+two(Math.floor(left/60)%60)+':'+two(left%60)+(u.d>today()?', tomorrow':'');
+ const min=Math.floor(now/6e4);if(min===lastMin)return;lastMin=min;
+ const t=times(today()),light=now>=t.Sunrise&&now<t.Maghrib;
+ $('moon').innerHTML='<circle cx="100" cy="62" r="13" fill="#0b1a2e" stroke="#e3c678" stroke-width="1.6"/>'+(light?'<circle cx="100" cy="62" r="6" fill="#e3c678"/>':'<circle cx="98.500" cy="62" r="6.500" fill="#f3e9cf"/><circle cx="101.500" cy="60.500" r="5.600" fill="#0b1a2e"/>');
+ $('d-now').setAttribute('aria-label','Time now, '+clock(now));$('d-next').setAttribute('aria-label',`Next jamaat, ${label(u.n,u.d)} ${clock(u.at)}`);
+ $('n-name').textContent=label(u.n,u.d);$('n-time').textContent=clock(u.at);$('date').textContent=df(today(),{weekday:'long',day:'numeric',month:'long'})+', '+cfg.city;$('hello').textContent=cfg.name?'Salaam, '+cfg.name:'Namaz tracker';
+ setHands('xh','xm',u.at);
+ const a=h12(now),s=Math.min(.995,(u.at-now)/432e5)*TAU;$('arc').setAttribute('d',`M${pt(a,53)}A53 53 0 ${s>Math.PI?1:0} 1 ${pt(a+s,53)}`);
+ $('gems').innerHTML=P.map(n=>{const[x,y]=pt(h12(jamaat(n,today())),90).split(' '),on=n===u.n;return`<circle cx="${x}" cy="${y}" r="${on?6.5:4}" fill="${on?'#fff7e0':'#0d3528'}" stroke="#060f0b" stroke-width="1.2"/>`}).join('');
+ const td=today();if(td!==seen){if(sel===seen)sel=td;seen=td}
+ paint();
+}
+
+// ---- Record: one document a month, {marks:{day of month:{Fajr:"j"}}}
+let sel=today(),seen=sel,range=30,mon=0,ready=true,docs=load('marks',{}),oweAll=false;
+const mid=d=>'m-'+D(d).toISOString().slice(0,7),dom=d=>String(D(d).getUTCDate());
+const get=(d,n)=>{const v=docs[mid(d)]?.marks?.[dom(d)]?.[n];return ST[v]?v:null};
+const say=t=>{$('status').textContent=t;$('status').hidden=!t};
+function mark(d,n,v){
+ const m=((docs[mid(d)]??={}).marks??={})[dom(d)]??={};if(v)m[n]=v;else delete m[n];
+ say(save('marks',docs)?'':'That mark could not be saved. Your phone storage may be full.');paint();
+}
+function allDays(){const o=[];for(const id in docs){const m=/^m-(\d{4})-(\d\d)$/.exec(id);if(m)for(const k in docs[id].marks||{}){const d=Date.UTC(+m[1],m[2]-1,+k)/DAY;if(P.some(n=>get(d,n)))o.push(d)}}return o.sort((a,b)=>a-b)}
+const dots=d=>'<span class="dots">'+P.map(n=>{const v=get(d,n);return v?`<i class="${v}"></i>`:'<i></i>'}).join('')+'</span>';
+const told=d=>df(d,{weekday:'long',day:'numeric',month:'long'})+', '+P.filter(n=>get(d,n)).length+' of 5 marked';
+
+$('rows').innerHTML=P.map(n=>`<div class="row" id="r-${n}"><div><h3 id="h-${n}"></h3><span>Azan <b class="num" id="a-${n}"></b></span><span>Jamaat <b class="num" id="j-${n}"></b></span></div><div class="marks" role="group" aria-labelledby="h-${n}">${KS.map(k=>`<button class="${k}" id="b-${n}-${k}" data-n="${n}" data-k="${k}">${ST[k]}</button>`).join('')}</div></div>${n==='Fajr'?'<div class="sun"><span>Sunrise, Fajr ends</span><span class="num" id="sunrise"></span></div>':''}`).join('');
+const keep=(el,html)=>{if(el._h===html)return;const f=el.contains(document.activeElement)&&document.activeElement.id;el.innerHTML=el._h=html;if(f)$(f)?.focus()};
+
+function paint(){
+ const td=today(),now=Date.now(),u=upcoming(),t=times(sel);
+ const back=td-sel;$('d-name').textContent=back===0?'Today':back===1?'Yesterday':df(sel,{weekday:'long'});
+ $('d-sub').textContent=df(sel,{day:'numeric',month:'long',year:'numeric'});$('next').disabled=back===0;
+ const end=td-Math.floor(back/7)*7;
+ keep($('strip'),Array.from({length:7},(_,i)=>end-6+i).map(d=>`<button class="cell" id="w-${d}" data-d="${d}" aria-pressed="${d===sel}" aria-label="${told(d)}">${df(d,{weekday:'short'})}<b>${dom(d)}</b>${dots(d)}</button>`).join(''));
+ $('sunrise').textContent=clock(t.Sunrise);
+ for(const n of P){
+  $('h-'+n).textContent=label(n,sel);$('a-'+n).textContent=clock(t[n]);$('j-'+n).textContent=clock(jamaat(n,sel));
+  $('r-'+n).classList.toggle('on',u.d===sel&&u.n===n);
+  const v=get(sel,n);for(const k of KS){const b=$(`b-${n}-${k}`);b.setAttribute('aria-pressed',v===k);b.disabled=!ready||(t[n]>now&&!v)}
+ }
+ // Record
+ const days=allDays(),first=days[0],from=range?td-range+1:-Infinity,c={j:0,t:0,q:0,m:0},per={};let un=0;
+ for(const n of P)per[n]={j:0,t:0,q:0,m:0};
+ if(first!=null)for(let d=Math.max(first,from);d<=td;d++)for(const n of P){const v=get(d,n);if(v){c[v]++;per[n][v]++}else if(times(d)[n]<now)un++}
+ const sum=c.j+c.t+c.q+c.m;let run=0;const full=d=>P.every(n=>/[jt]/.test(get(d,n)||''));
+ for(let d=full(td)?td:td-1;full(d);d--)run++;
+ $('big').innerHTML=KS.map(k=>`<div class="${k}"><b class="num">${c[k]}</b>${ST[k]}</div>`).join('');
+ $('note').textContent=!ready?'':!sum?'Nothing marked in this period. Mark a namaz on the Today page and it is counted here.':`${Math.round(c.j/sum*100)}% of marked namaz were with jamaat.`+(un?` ${un} not marked yet.`:'')+(run?` All five on time for ${run} day${run>1?'s':''} in a row.`:'');
+ $('per').innerHTML=P.map(n=>{const s=KS.reduce((a,k)=>a+per[n][k],0);return`<div class="pb"><span>${n}</span><div class="track" role="img" aria-label="${n}: ${KS.map(k=>per[n][k]+' '+ST[k]).join(', ')}">${s?KS.map(k=>`<i class="${k}" style="width:${per[n][k]/s*100}%"></i>`).join(''):''}</div></div>`}).join('');
+ document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===range));
+ // Month
+ const x=D(td),ms=Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+mon,1)/DAY,y=D(ms),len=new Date(Date.UTC(y.getUTCFullYear(),y.getUTCMonth()+1,0)).getUTCDate(),pad=(y.getUTCDay()+6)%7;
+ $('mname').textContent=df(ms,{month:'long',year:'numeric'});$('mnext').disabled=mon>=0;
+ keep($('cal'),['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<small>${w}</small>`).join('')+'<i></i>'.repeat(pad)+Array.from({length:len},(_,i)=>ms+i).map(d=>`<button class="cell" id="c-${d}" data-d="${d}" aria-pressed="${d===sel}" aria-label="${told(d)}"${d>td?' disabled':''}><b>${dom(d)}</b>${dots(d)}</button>`).join(''));
+ // Missed, still to make up
+ const owe=[];for(const d of days)for(const n of P)if(get(d,n)==='m')owe.push([d,n]);
+ $('owe-n').textContent=!ready?'':owe.length?`${owe.length} missed. When you offer one as qaza, tap Made up and it moves to Qaza.`:'Nothing to make up. Namaz you mark as Missed are listed here.';
+ keep($('owe'),(oweAll?owe:owe.slice(0,8)).map(([d,n])=>`<div class="owe"><p>${label(n,d)}<small>${df(d,{weekday:'short',day:'numeric',month:'long',year:'numeric'})}</small></p><button id="o-${d}-${n}" data-d="${d}" data-n="${n}">Made up</button></div>`).join('')+(!oweAll&&owe.length>8?`<button id="o-all">Show all ${owe.length}</button>`:''));
+}
+
+// ---- Controls
+const go=d=>{sel=Math.min(today(),d);paint()};
+$('prev').onclick=()=>go(sel-1);$('next').onclick=()=>go(sel+1);
+$('strip').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.d)};
+$('cal').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.d);$('p-today').scrollTop=document.querySelector('.day').offsetTop;show(1)}};
+$('rows').onclick=e=>{const b=e.target.closest('button');if(b){const{n,k}=b.dataset;mark(sel,n,get(sel,n)===k?null:k)}};
+$('seg').onclick=e=>{const b=e.target.closest('button');if(b){range=+b.dataset.r;paint()}};
+$('mprev').onclick=()=>{mon--;paint()};$('mnext').onclick=()=>{mon++;paint()};
+let undo,tt;
+$('owe').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='o-all'){oweAll=true;return paint()}
+ const d=+b.dataset.d,n=b.dataset.n;mark(d,n,'q');undo=()=>mark(d,n,'m');$('toast-t').textContent=label(n,d)+' moved to Qaza';$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000)};
+$('toast-u').onclick=()=>{undo?.();$('toast').hidden=true};
+const F=['name','city','Fajr','Dhuhr','Jumuah','Asr','Maghrib','Isha','nJam','method','asr'],app=window.Phone;
+$('s-city').innerHTML=Object.keys(CITY).sort().map(c=>`<option>${c}</option>`).join('');
+function openSet(first){for(const k of F)$('s-'+k).value=cfg[k];$('s-nAzan').checked=cfg.nAzan;for(const n of P)$('a-j-'+n).value=cfg.adj[n]||0;
+ $('set-h').textContent=first?'Welcome':'Settings';$('set-p').textContent=first?'Choose your city and set your masjid’s jamaat times. You can change them any time.':'';$('set-x').hidden=!!first;exactNote();$('set').showModal();$('set').scrollTop=0}
+const exactNote=()=>$('exact').hidden=!app||app.exactOk();
+$('exact').onclick=()=>app.openExact();document.addEventListener('visibilitychange',()=>{if(!document.hidden){exactNote();lastMin=-1;tick();sendWaiting()}});
+$('open-set').onclick=()=>openSet();$('set-x').onclick=()=>$('set').close();
+$('set').addEventListener('cancel',e=>{if($('set-x').hidden)e.preventDefault()});
+$('set-f').addEventListener('invalid',()=>document.querySelector('details').open=true,true);
+$('set-f').onsubmit=e=>{e.preventDefault();const v={adj:{},nAzan:$('s-nAzan').checked};for(const k of F)v[k]=k==='Maghrib'?+$('s-'+k).value:$('s-'+k).value.trim();for(const n of P)v.adj[n]=+$('a-j-'+n).value;
+ cfg={...cfg,...v};memo={};const ok=save('cfg',cfg);$('set').close();lastMin=-1;tick();if(!ok)say('Settings could not be saved. Your phone storage may be full.');
+ if(cfg.nAzan||+cfg.nJam)app?.askNotify();remind()};
+// The phone keeps the next 60 days of reminders; opening the app renews them.
+function remind(){const o=[],now=Date.now(),t0=today();if(cfg.nAzan||+cfg.nJam)for(let d=t0;d<t0+60;d++)for(const n of P){const a=times(d)[n],j=jamaat(n,d),b=j-cfg.nJam*6e4,l=label(n,d);
+ if(cfg.nAzan&&a>now)o.push({at:a,title:l+' azan',text:'Jamaat at '+clock(j)});if(+cfg.nJam&&b>now&&!(cfg.nAzan&&b<=a))o.push({at:b,title:l+' jamaat in '+cfg.nJam+' minutes',text:'Jamaat at '+clock(j)})}
+ o.sort((x,y)=>x.at-y.at);app?.setReminders(JSON.stringify(o));return o}
+// Android's back button: close the dialog, then return to Today, then leave.
+window.appBack=()=>{if($('set').open){if($('set-x').hidden)return false;$('set').close();return true}if(page!==1){show(1);return true}return false};
+
+// ---- Pages: Calendar, Today (main), Record, Suggestions
+const box=$('pages'),pages=[...document.querySelectorAll('.page')];let page=1;
+function setPage(i){page=i;pages.forEach((p,k)=>p.inert=k!==i);document.querySelectorAll('nav button').forEach((b,k)=>k===i?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+function show(i,jump){i=Math.max(0,Math.min(3,i));setPage(i);box.scrollTo({left:i*box.clientWidth,behavior:jump||matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}
+let still;box.addEventListener('scroll',()=>{clearTimeout(still);still=setTimeout(()=>{const i=Math.round(box.scrollLeft/box.clientWidth);if(i!==page)setPage(i)},90)});
+let wide=0;const fitPage=new ResizeObserver(()=>{if(box.clientWidth!==wide){wide=box.clientWidth;show(page,true)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){if(+b.dataset.p===1&&page===1)pages[1].scrollTo({top:0,behavior:'smooth'});show(+b.dataset.p)}});
+document.addEventListener('keydown',e=>{if($('set').open||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowLeft')show(page-1);if(e.key==='ArrowRight')show(page+1)});
+
+// ---- Suggestions: emailed to the app's owner through Web3Forms. The key is public by design and hides the address.
+const KEY='a79d0134-e54a-409b-90bf-e9da4786bace',canSend=/^[0-9a-f-]{30,}$/i.test(KEY);let kind='Idea',sent=load('sent',[]);
+const setKind=k=>{kind=k;document.querySelectorAll('#kind button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))};
+$('kind').onclick=e=>{const b=e.target.closest('button');if(b)setKind(b.dataset.k)};
+function paintIdeas(){$('mine-box').hidden=!sent.length;$('mine').replaceChildren(...sent.slice().reverse().map(x=>{const el=document.createElement('div'),d=document.createElement('div'),p=document.createElement('p'),m=document.createElement('small');el.className='msg';p.textContent=x.text;m.textContent=x.kind+', '+new Date(x.at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+(x.wait?', waiting to send':'');d.append(p,m);el.append(d);return el}))}
+async function post(x){const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Namaz Tracker: new '+x.kind.toLowerCase(),from_name:'Namaz Tracker app',type:x.kind,suggestion:x.text,name:x.name||'Not given',contact:x.contact||'Not given',city:cfg.city})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw Error('refused')}
+let busy=false;
+async function sendWaiting(){if(!canSend||busy)return;busy=true;try{for(const x of sent)if(x.wait){await post(x);delete x.wait;save('sent',sent)}}catch{}busy=false;paintIdeas()}
+addEventListener('online',sendWaiting);
+$('idea').onsubmit=async e=>{e.preventDefault();const text=$('i-text').value.trim(),out=t=>$('i-say').textContent=t;if(!text)return out('Write your suggestion first.');
+ const x={kind,text,name:$('i-name').value.trim(),contact:$('i-contact').value.trim(),at:Date.now(),wait:true};
+ if(!canSend){const t=`Namaz Tracker ${kind.toLowerCase()}: ${text}${x.name?'\nFrom: '+x.name:''}`;if(app)app.share(t);return out('Sending by email is not switched on in this test version. Choose an app to share your suggestion instead.')}
+ $('i-send').disabled=true;out('Sending…');sent=[...sent,x].slice(-50);save('sent',sent);$('i-text').value='';
+ await sendWaiting();out(x.wait?'Saved. It will be sent when you are back online and open the app.':'Sent. JazakAllah for helping improve the app.');$('i-send').disabled=false};
+
+// ---- Start
+setKind('Idea');setPage(1);fitPage.observe(box);tick();paintIdeas();say('');setInterval(tick,1000);remind();sendWaiting();
+const home=navigator.standalone||matchMedia('(display-mode:standalone)').matches;$('add').hidden=home;$('add-x').onclick=()=>$('add').hidden=true;
+if(!load('cfg',null)&&home)openSet(true);
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
+}
+</script></body></html>
