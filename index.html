@@ -146,6 +146,13 @@ dialog:focus{outline:none}dialog::backdrop{background:#0008;animation:dimin .3s 
 .wh{display:block;width:calc(100% - 16px);margin:0 8px 12px;min-height:44px;font-size:14.5px;color:var(--gold);border-color:var(--line);text-align:left}.rh .pw{color:var(--gold)}
 #jm-c{display:flex;gap:8px;overflow-x:auto;margin:14px -18px 0;padding:2px 18px 10px;scrollbar-width:none;overscroll-behavior:contain}#jm-c::-webkit-scrollbar{display:none}#jm-c button{flex:none;min-height:44px;border-radius:22px;font-size:15px;color:var(--gold)}#jm-c button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--on);font-weight:700}
 .jc{border:1px solid var(--line);border-radius:var(--rb);background:var(--hl);padding:14px;margin-top:10px}.jc h3{font-size:20px;color:var(--ink)}.jc small{color:var(--soft);font-size:14px}.jt{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:8px}.jt div{font-size:14px;color:var(--soft)}.jt b{display:block;font:400 25px/1.1 var(--serif);color:var(--goldhi);font-variant-numeric:lining-nums}.jc p{font-size:14.5px;margin-top:7px}.jb{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:14px}.jb a{color:var(--gold);font-weight:600;min-height:44px;display:inline-flex;align-items:center}.bd{color:var(--soft);width:100%;margin-bottom:-6px}.bd::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px}
+#rm,#rz,#qz{height:92dvh}.chs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chs button{min-height:44px;border-radius:22px;font-size:15px;padding:0 15px;color:var(--gold)}.chs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--on);font-weight:700}.sheet h3{font-size:20px;margin-top:20px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;text-align:center}.two2 div{border:1px solid var(--line);border-radius:var(--rb);padding:11px 6px;background:var(--hl);font-size:14px;color:var(--soft)}.two2 b{display:block;font:400 26px/1.15 var(--serif);color:var(--goldhi);font-variant-numeric:lining-nums}
+.rg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}.rg button{min-height:48px;padding:0;font-size:15px;line-height:1.1;position:relative}.rg button[aria-pressed=true]{outline:2.5px solid var(--goldhi);outline-offset:1px}.rg .k{background:var(--j);border-color:var(--j);color:var(--on)}.rg .m{background:var(--m);border-color:var(--m);color:var(--on)}.rg .e{background:var(--trk)}.rg .tw1::after{content:"☾";position:absolute;top:2px;right:5px;font-size:11px}.rg button:disabled{opacity:.45}
+.tt{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}.tt td,.tt th{padding:9px 4px;border-top:1px solid var(--line);text-align:start;font-weight:400}.tt th{color:var(--soft);font-size:14px;border:0}.tt .now td{color:var(--goldhi);font-weight:700}
+#ram{margin-top:14px}#ram h2{font-size:22px}.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nums label,.one{display:block;margin-top:12px;font-size:15px;color:var(--soft)}:is(.nums,.one) input{display:block;width:100%;min-height:52px;margin-top:5px;font-size:18px;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.qr{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}.qr small{display:block;color:var(--soft);font-size:14px}.qr b{font-weight:600}.qr .track{grid-column:1/-1;height:7px}.qr .track i{background:var(--j)}.qr button{color:var(--gold)}
+#sh-i{display:block;width:100%;max-width:330px;margin:14px auto 0;border-radius:18px;border:1px solid var(--line)}#vs{margin-top:14px}#vs h2{font-size:21px}#vs .ar{font-size:25px;line-height:2}#share{width:100%;margin-top:14px;min-height:52px;color:var(--gold);font-weight:600}
 #jmh{display:block;width:100%;margin-top:14px;min-height:54px;font-weight:600;color:var(--gold)}
 #idea{display:block;width:100%;margin-top:14px;min-height:54px;font-weight:600}
 .act{display:flex;gap:10px;margin-top:16px}.act button{flex:1;min-height:52px}
@@ -177,9 +184,10 @@ window.NamazUi={bars(top){document.querySelector('meta[name=theme-color]').conte
 window.NamazFile={save(json,name){const f=new File([json],name,{type:'application/json'}),done=ok=>window.onBackup?.(ok);
   if(navigator.canShare?.({files:[f]}))navigator.share({files:[f]}).then(()=>done(true),e=>done(false));
   else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);done(true)}return true},
+ share(b,name){const f=new File([Uint8Array.from(atob(b),x=>x.charCodeAt(0))],name,{type:'image/png'});if(navigator.canShare?.({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}return true},
  open(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{if(i.files[0])window.onRestore?.(await i.files[0].text())};i.click();return true}};
 navigator.storage?.persist?.();navigator.serviceWorker?.register('sw.js').catch(()=>{});}
-</script><script src="cities.js"></script><script src="themes.js"></script><script src="duas.js"></script><script src="guide.js"></script><script src="jummah.js"></script><script>
+</script><script src="cities.js"></script><script src="themes.js"></script><script src="duas.js"></script><script src="guide.js"></script><script src="jummah.js"></script><script src="verses.js"></script><script>
 // Marks are kept in this app's own storage on the phone.
 window.claude=(()=>{
  let all={},cb;const read=t=>{try{const v=JSON.parse(t);return v&&typeof v==='object'&&!Array.isArray(v)?v:null}catch(e){return null}};
@@ -206,9 +214,11 @@ window.GATE=new Promise(go=>{const s=navigator.standalone||matchMedia('(display-
  <header class="top"><div><h1 id="hello">Namaz</h1><p id="hij"></p><p id="date"></p></div><button id="open-prof" class="ic glass" aria-label="Menu">☾</button></header>
  <section class="card glass" aria-label="Next namaz"><div class="dials"><figure><svg id="d-now" viewBox="0 0 200 200" role="img"></svg><figcaption>Now</figcaption></figure><figure><svg id="d-next" viewBox="0 0 200 200" role="img"></svg><figcaption id="d-cap">Next jamaat</figcaption></figure></div>
   <div class="next"><b><i id="n-name" style="font-style:normal"></i> <span id="n-time" class="num"></span></b><p id="n-left" class="num"></p><p id="suns" class="num"></p></div></section>
+ <section id="ram" class="card glass" aria-label="Ramadan" hidden><h2 id="ram-t"></h2><div class="two2"><div><b class="num" id="ram-s"></b>Sehri ends</div><div><b class="num" id="ram-i"></b>Iftar</div></div><p class="muted num" id="ram-c" style="margin-top:9px;text-align:center"></p><div class="chs" id="ram-b" style="justify-content:center"></div></section>
  <section id="today" class="card glass"><div class="bar"><button id="prev" aria-label="Previous day">‹</button><div><h2 id="d-name"></h2><p id="d-sub"></p></div><button id="next" aria-label="Next day">›</button></div>
   <p class="status" id="status" role="status">Loading your record…</p><div id="rows"></div></section>
  <section id="sn" class="card glass" aria-label="Sunnah today"><h2 id="sn-t"></h2><p id="sn-x"></p><p class="ref" id="sn-r"></p><p class="muted num" id="sn-c"></p></section>
+ <section id="vs" class="card glass" aria-label="Verse of the day"><h2>Verse of the day</h2><p class="ar" id="vs-a" lang="ar" dir="rtl"></p><p id="vs-m"></p><p class="ref" id="vs-r"></p></section>
  <button id="jmh" class="glass" hidden>Find Jummah times</button><button id="idea" class="glass">Suggest an improvement</button>
 </main>
 <div id="dim"></div>
@@ -222,14 +232,15 @@ window.GATE=new Promise(go=>{const s=navigator.standalone||matchMedia('(display-
 
 <section id="rec" class="pg" aria-label="My record" inert><div class="pin"><div class="ph glass grab"><button id="r-back" class="ic" aria-label="Close">⌄</button><h2>My record</h2></div>
  <div class="card glass"><div class="bar"><button id="mprev" aria-label="Previous month">‹</button><h2 id="mname"></h2><button id="mnext" aria-label="Next month">›</button></div><div class="cal" id="cal"></div></div>
- <div class="card glass"><div class="seg" id="seg"><button data-r="7">7 days</button><button data-r="30">30 days</button><button data-r="0">All</button></div><div class="big" id="big"></div><p class="note" id="note"></p><div id="per"></div></div>
+ <div class="card glass"><div class="seg" id="seg"><button data-r="7">7 days</button><button data-r="30">30 days</button><button data-r="0">All</button></div><div class="big" id="big"></div><p class="note" id="note"></p><div id="per"></div><button id="share">Share this month as a picture</button></div>
  <div class="card glass"><h2>To make up</h2><p class="muted" id="owe-n"></p><div id="owe"></div></div></div></section>
 
 <section id="menu" class="pg" aria-label="Menu" inert><div class="pin"><div class="ph glass"><button id="me-x" class="ic" aria-label="Close menu">‹</button><div><h2 id="me-n"></h2><p class="muted" id="me-c" style="font-size:14px"></p></div></div>
- <div class="card glass"><h2>Masjid theme</h2><div id="th-l"></div></div>
- <div class="card glass"><div id="two"><button class="mi" id="open-mp"><span><b>Where I pray</b><small id="mp-s">Optional map, off</small></span><i>›</i></button><button class="mi" id="open-jm"><span><b>Jummah times</b><small>Karachi, London, Bahrain and more</small></span><i>›</i></button></div><button class="mi" id="open-set" style="border-top:1px solid var(--line)"><span><b>Jamaat times</b><small>Match your masjid</small></span><i>›</i></button>
- <div class="mi" style="cursor:default"><span><b>Islamic date</b><small id="hj-v" class="num"></small></span><span class="stp"><button id="hj-m" aria-label="One day back">−</button><button id="hj-p" aria-label="One day forward">+</button></span></div>
- <button class="mi" id="open-pr"><span><b>Profile and city</b><small>Name, city and timings method</small></span><i>›</i></button><button class="mi" id="open-bk"><span><b>Backup and restore</b><small>For a new phone or a reinstall</small></span><i>›</i></button><button class="mi" id="open-sg"><span><b>Suggest an improvement</b><small>Send an idea or report a problem</small></span><i>›</i></button></div></div></section>
+ <div class="card glass"><button class="mi" id="open-rm"><span><b>Reminders</b><small id="rm-s">Off</small></span><i>›</i></button><button class="mi" id="open-rz"><span><b>Ramadan</b><small id="rz-s"></small></span><i>›</i></button><button class="mi" id="open-qz"><span><b>Past qaza</b><small id="qz-s">Count down years you missed</small></span><i>›</i></button></div>
+  <div class="card glass"><div id="two"><button class="mi" id="open-mp"><span><b>Where I pray</b><small id="mp-s">Optional map, off</small></span><i>›</i></button><button class="mi" id="open-jm"><span><b>Jummah times</b><small>Karachi, London, Bahrain and more</small></span><i>›</i></button></div><button class="mi" id="open-set" style="border-top:1px solid var(--line)"><span><b>Jamaat times</b><small>Match your masjid</small></span><i>›</i></button>
+ <button class="mi" id="open-wg" hidden><span><b>Home screen widget</b><small>Next namaz without opening the app</small></span><i>›</i></button><div class="mi" style="cursor:default"><span><b>Islamic date</b><small id="hj-v" class="num"></small></span><span class="stp"><button id="hj-m" aria-label="One day back">−</button><button id="hj-p" aria-label="One day forward">+</button></span></div>
+ <button class="mi" id="open-pr"><span><b>Profile and city</b><small>Name, city and timings method</small></span><i>›</i></button><button class="mi" id="open-bk"><span><b>Backup and restore</b><small>For a new phone or a reinstall</small></span><i>›</i></button><button class="mi" id="open-sg"><span><b>Suggest an improvement</b><small>Send an idea or report a problem</small></span><i>›</i></button></div>
+ <div class="card glass"><h2>Masjid theme</h2><div id="th-l"></div></div></div></section>
 <dialog id="set" class="sheet grab" aria-labelledby="set-h"><form id="set-f"><h2 id="set-h">Jamaat times</h2><p class="muted">Change these when your masjid does.</p>
  <label>Fajr<input type="time" id="s-Fajr" required></label><label>Dhuhr<input type="time" id="s-Dhuhr" required></label><label>Jumu'ah<input type="time" id="s-Jumuah" required></label><label>Asr<input type="time" id="s-Asr" required></label><label>Maghrib, minutes after azan<input type="number" id="s-Maghrib" min="0" max="30" required></label><label>Isha<input type="time" id="s-Isha" required></label>
  <p class="muted" id="set-n"></p><div class="act"><button type="button" id="set-x">Cancel</button><button class="gold" id="set-ok">Save</button></div></form></dialog>
@@ -240,6 +251,11 @@ window.GATE=new Promise(go=>{const s=navigator.standalone||matchMedia('(display-
  <label class="lab" for="sg-n">Name (optional)</label><input type="text" id="sg-n" maxlength="60">
  <label class="lab" for="sg-c">Email or WhatsApp, if you want a reply (optional)</label><input type="text" id="sg-c" maxlength="80" autocapitalize="off">
  <p id="sg-say" role="status"></p><div class="act"><button type="button" id="sg-x">Close</button><button class="gold" id="sg-ok">Send</button></div></form><div id="sg-old" hidden><h3 style="margin:22px 0 8px">Sent by you</h3><div id="sg-list"></div></div></dialog>
+<dialog id="rm" class="sheet grab" aria-labelledby="rm-h"><h2 id="rm-h">Reminders</h2><button type="button" id="rm-x" class="ic x" aria-label="Close">×</button><div id="rm-web" hidden><p class="muted" style="margin-top:8px">An iPhone web app can’t alert you at set times, so reminders work only in the Android app. On this phone you can set daily alarms in the Clock app.</p></div>
+ <div id="rm-b"><button type="button" class="sw" id="rm-az" role="switch" aria-checked="false"><span><b>At azan time</b><small>A notification when each namaz begins</small></span><i></i></button><div id="rm-jw"><h3>Before jamaat</h3><div class="chs" id="rm-j"></div></div><h3>For these namaz</h3><div class="chs" id="rm-p"></div><button type="button" class="sw" id="rm-r" role="switch" aria-checked="false"><span><b>Sehri and iftar</b><small>In Ramadan, 45 minutes before sehri ends and at iftar</small></span><i></i></button><p class="say" id="rm-say" role="status"></p><div class="act"><button type="button" id="rm-t">Send a test</button><button type="button" id="rm-o">Phone settings</button></div><p class="fine">Reminders use your phone’s notification sound. Some phones stop apps in the background. If reminders come late, open Phone settings and allow Namaz to run without battery limits. Open the app at least once a month to keep them going.</p></div></dialog>
+<dialog id="rz" class="sheet grab" aria-labelledby="rz-h"><h2 id="rz-h"></h2><button type="button" id="rz-x" class="ic x" aria-label="Close">×</button><p class="muted" id="rz-p"></p><div id="rz-l"></div><h3>My fasts</h3><p class="muted" id="rz-n"></p><div class="rg" id="rz-g"></div><div id="rz-d"></div><div id="rz-o"></div><h3>Sehri and iftar times</h3><table class="tt num" id="rz-t"></table><p class="fine">Sehri ends when Fajr begins. Times are calculated for your city, so stop a few minutes early and follow your masjid. The first day depends on the moon. You can move the Islamic date in the menu.</p></dialog>
+<dialog id="qz" class="sheet grab" aria-labelledby="qz-h"><h2 id="qz-h">Past qaza</h2><button type="button" id="qz-x" class="ic x" aria-label="Close">×</button><form id="qz-f" novalidate><p class="muted">Enter roughly how long you missed namaz. The app counts them, and you take them off as you make them up.</p><div class="nums"><label>Years<input type="number" id="qz-y" min="0" max="80" inputmode="numeric" placeholder="0"></label><label>Months<input type="number" id="qz-mo" min="0" max="11" inputmode="numeric" placeholder="0"></label></div><label class="one" id="qz-el">Days to leave out each month (optional)<input type="number" id="qz-e" min="0" max="15" inputmode="numeric" placeholder="0"></label><button type="button" class="sw" id="qz-w" role="switch" aria-checked="false"><span><b>Count witr too</b><small>Witr is made up in the Hanafi school</small></span><i></i></button><p class="say num" id="qz-say" role="status"></p><p class="fine">This is an estimate. A scholar you trust can tell you how to count and make up past namaz.</p><div class="act"><button type="button" id="qz-c">Cancel</button><button class="gold">Start counting</button></div></form><div id="qz-l"></div></dialog>
+<dialog id="sh" class="sheet grab" aria-labelledby="sh-h"><h2 id="sh-h">Share your month</h2><button type="button" id="sh-x" class="ic x" aria-label="Close">×</button><p class="muted">Only this picture is shared, and only when you choose who gets it. Missed namaz are left out.</p><img id="sh-i" alt=""><button type="button" class="sw" id="sh-n" role="switch" aria-checked="false"><span><b>Show my name</b></span><i></i></button><p class="say" id="sh-say" role="status"></p><div class="act"><button type="button" class="gold" id="sh-go">Share</button></div></dialog>
 <dialog id="mp" class="sheet grab" aria-labelledby="mp-h"><h2 id="mp-h">Where I pray</h2><button type="button" id="mp-x" class="ic x" aria-label="Close">×</button><p class="muted" id="mp-p"></p><div id="mp-map" hidden></div><p class="say" id="mp-say" role="status"></p><div class="pls" id="mp-l"></div>
  <button type="button" class="sw" id="mp-on" role="switch" aria-checked="false"><span><b>Remember where I pray</b><small>Checks your location once, when you mark a namaz</small></span><i></i></button>
  <p class="fine">Your places are saved only on this phone. They are in your backup file if you make one, so share that file with care. The map picture comes from OpenStreetMap, which sees the area you look at but not your name or your record.</p><div class="act" id="mp-d"><button type="button" id="mp-del">Delete all places</button></div></dialog>
@@ -391,6 +407,7 @@ function tick(){
  const now=Date.now(),u=upcoming(),left=Math.max(0,Math.floor((u.at-now)/1000)),two=v=>String(v).padStart(2,'0');
  setHands('nh','nm',now);if(!synced){synced=true;$('ns').style.animationDelay=-(now/1000%60)+'s'}
  $('n-left').textContent='in '+Math.floor(left/3600)+':'+two(Math.floor(left/60)%60)+':'+two(left%60)+(u.d>today()?', tomorrow':'');
+ ramTick(now);
  const min=Math.floor(now/6e4);if(min===lastMin)return;lastMin=min;
  const t=times(today()),light=now>=t.Sunrise&&now<t.Maghrib;
  $('moon').innerHTML='<circle cx="100" cy="62" r="13" fill="#0b1a2e" stroke="#e3c678" stroke-width="1.6"/>'+(light?'<circle cx="100" cy="62" r="6" fill="#e3c678"/>':'<circle cx="98.500" cy="62" r="6.500" fill="#f3e9cf"/><circle cx="101.500" cy="60.500" r="5.600" fill="#0b1a2e"/>');
@@ -452,6 +469,7 @@ function paint(){
   const s=$('k-'+n),late=t[n]>now&&!v;s.className='chip '+(v?'v '+v:late?'n':'go');s.textContent=v?ST[v]:late?(u.d===sel&&u.n===n?'Next':''):'Mark';
   const pw=v&&v!=='m'?placeAt(sel,n):null;$('w-'+n).hidden=!pw;$('w-'+n).textContent=pw?pw.n:'';$('wh-'+n).hidden=!v||v==='m'||!(PL().on||pw);$('wh-'+n).textContent=pw?'Change where you prayed  ›':'Add where you prayed  ›';const ex=n===open&&(!late||pickRow===n),more=ex&&pickRow===n;$('r-'+n).classList.toggle('more',more);if(more)keep($('x-'+n),rakaats(n,late,v));$('r-'+n).classList.toggle('ex',ex);$('e-'+n).setAttribute('aria-expanded',ex);
  }
+ rmPaint();{const R=ram(),l=qzLeft();$('rz-s').textContent=R.on?`Day ${td-R.a+1}`:`In about ${R.left} days`;$('qz-s').textContent=docs.qz?.n?l?`${l.toLocaleString('en-US')} left to make up`:'All made up. Alhamdulillah.':'Count down years you missed';const V=window.VERSES,x=V[((td%V.length)+V.length)%V.length];$('vs-a').textContent=x.a;$('vs-m').textContent=x.m;$('vs-r').textContent=x.r}
  {const pl=PL(),k=Object.keys(pl.list).length;$('mp-s').textContent=pl.on?k?`On, ${k} place${k>1?'s':''} saved`:'On':k?`Off, ${k} place${k>1?'s':''} saved`:'Optional map, off';const w=D(td).getUTCDay();$('jmh').hidden=w!==4&&w!==5}
  // Record
  const days=allDays(),first=days[0],from=range?td-range+1:-Infinity,c={j:0,t:0,q:0,m:0},per={};let un=0;
@@ -575,7 +593,7 @@ $('prof').oncancel=e=>{if(!me)e.preventDefault()};
 const leave=(d,f)=>()=>{$(d).close();f()};
 $('open-prof').onclick=()=>{if(!ready)return;me?side(-1):openProf()};$('me-x').onclick=()=>side(0);
 $('open-pr').onclick=()=>openProf();$('open-bk').onclick=()=>{$('bk').showModal();document.activeElement?.blur()};$('bk-x').onclick=()=>$('bk').close();
-for(const d of[$('set'),$('bk'),$('sg'),$('gd'),$('mp'),$('wh'),$('jm')])d.addEventListener('click',e=>{if(e.target===d&&e.clientY<d.getBoundingClientRect().top)d.close()});
+for(const d of[$('set'),$('bk'),$('sg'),$('gd'),$('mp'),$('wh'),$('jm'),$('rm'),$('rz'),$('qz'),$('sh')])d.addEventListener('click',e=>{if(e.target===d&&e.clientY<d.getBoundingClientRect().top)d.close()});
 const shift=n=>{hadj=Math.max(-3,Math.min(3,adjOf()+n));lastMin=-1;tick();col.doc('prefs').set({...docs.prefs,hj:hadj}).catch(()=>{})};$('hj-m').onclick=()=>shift(-1);$('hj-p').onclick=()=>shift(1);
 $('p-x').onclick=()=>$('prof').close();
 // Starting jamaat times for a new city, from today's azan.
@@ -584,17 +602,17 @@ function applyMe(v){qiblaOff();me=v;city=v.city;asr=v.asr;meth=v.meth;memo={};se
 $('p-f').onsubmit=async e=>{e.preventDefault();const name=$('p-name').value.trim(),g=[...document.getElementsByName('g')].find(x=>x.checked)?.value;
  const bad=!name?'Please enter your name.':!g?'Please choose male or female.':!pick?'Please choose your city from the list.':'';if(bad)return $('p-err').textContent=bad;
  const first=!me,v={name,g,city:pick,asr:+$('p-asr').value,meth:$('p-meth').value},old=me?.city||KHI,moved=old.n!==pick.n||old.c!==pick.c||old.a!==pick.a;
- try{const nc=moved?using(v.city,v.asr,v.meth,guess):cfg;if(moved)await col.doc('settings').set(nc);await col.doc('profile').set(v);if(first)await col.doc('prefs').set({...docs.prefs,v:12});cfg=nc;applyMe(v);tick();$('prof').close();scrollTo(0,0);if(first)setTimeout(tour,520);else if(moved&&!lady())hint(`Jamaat times for ${pick.n} are estimates. Set your masjid’s times.`)}catch(x){$('p-err').textContent='Your profile was not saved. Please try again.'}};
+ try{const nc=moved?using(v.city,v.asr,v.meth,guess):cfg;if(moved)await col.doc('settings').set(nc);await col.doc('profile').set(v);if(first)await col.doc('prefs').set({...docs.prefs,v:13});cfg=nc;applyMe(v);tick();$('prof').close();scrollTo(0,0);if(first)setTimeout(tour,520);else if(moved&&!lady())hint(`Jamaat times for ${pick.n} are estimates. Set your masjid’s times.`)}catch(x){$('p-err').textContent='Your profile was not saved. Please try again.'}};
 function hint(t,b='Set',fn=()=>openSet(cfg)){$('toast-t').textContent=t;$('toast-u').textContent=b;undo=fn;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,12000)}
 const goodMe=v=>v?.name&&/^[mf]$/.test(v.g)&&v.city?.z&&M[v.meth];
 
 // ---- Themes
 $('th-l').innerHTML=Object.entries(window.THEMES).map(([id,t])=>`<button class="th" data-id="${id}" style="background:${t.v[0]};border-color:${t.v[3]};border-radius:${t.r[0]==='0'?0:t.r[0]==='4px'?'4px':'14px'}"><svg viewBox="0 30 360 185" aria-hidden="true"></svg><b style="font-family:'${t.f}',serif;color:${t.v[4]}">${t.n}</b></button>`).join('');
 let after=null;
-function useTheme(id){tid=id;TH=window.THEMES[id];window.paintTheme(id);drawDials();drawQ();lastMin=-1;tick();$('th-l').querySelectorAll('.th').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))}
+function useTheme(id){replan();tid=id;TH=window.THEMES[id];window.paintTheme(id);drawDials();drawQ();lastMin=-1;tick();$('th-l').querySelectorAll('.th').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))}
 $('th-l').onclick=e=>{const b=e.target.closest('.th');if(!b)return;const id=b.dataset.id,go=()=>useTheme(id);
  tap();root.style.setProperty('--tx',e.clientX+'px');root.style.setProperty('--ty',e.clientY+'px');document.startViewTransition&&!calm.matches?document.startViewTransition(go):go();
- col?.doc('prefs').set({...docs.prefs,theme:id,v:12}).catch(()=>say('The theme was not saved. Please choose it again.'))};
+ col?.doc('prefs').set({...docs.prefs,theme:id,v:13}).catch(()=>say('The theme was not saved. Please choose it again.'))};
 
 // ---- Duas after namaz
 const GR=[['all','After every farz namaz','From Hisn al-Muslim, a well-known collection of masnoon duas.'],['fajr','Also after Fajr',''],['fm','Also after Fajr and Maghrib','']];
@@ -687,6 +705,8 @@ window.onRestore=async text=>{
   for(const id in f.docs){if(!/^x-\d{4}-\d\d$/.test(id))continue;const b=structuredClone(docs[id]||{r:{}}),R=f.docs[id]?.r;b.r??={};
    for(const d in R||{})if(/^([1-9]|[12]\d|3[01])$/.test(d))for(const p in R[d])if(RK[p])for(const i in R[d][p])if(RK[p][i]&&R[d][p][i]===1)((b.r[d]??={})[p]??={})[i]=1;
    await col.doc(id).set(b)}
+  for(const id in f.docs){if(!/^f-1[45]\d\d$/.test(id))continue;const A=f.docs[id]||{},c=structuredClone(docs[id]||{});c.f??={};c.t??={};for(const d in A.f||{})if(/^([1-9]|[12]\d|30)$/.test(d)&&FN[A.f[d]]&&!c.f[d])c.f[d]=A.f[d];for(const d in A.t||{})if(/^([1-9]|[12]\d|30)$/.test(d)&&A.t[d]===1)c.t[d]=1;c.mu=Math.max(c.mu||0,Math.min(30,Math.floor(+A.mu)||0));await col.doc(id).set(c)}
+  {const q=f.docs.qz;if(!docs.qz?.n&&q?.n){const c={n:{},d:{}};for(const k of[...P,'Witr'])if(Number.isInteger(q.n[k])&&q.n[k]>=0&&q.n[k]<4e4){c.n[k]=q.n[k];c.d[k]=Math.max(0,Math.min(q.n[k],Math.floor(+q.d?.[k])||0))}if(P.every(k=>k in c.n))await col.doc('qz').set(c)}}
   // Places come back too; following stays as it is on this phone.
   {const fl=f.docs.places?.list,b=structuredClone(docs.places||{on:false});b.list??={};let ch=0;for(const id in fl||{}){const x=fl[id];if(/^l[a-z0-9]{4,14}$/.test(id)&&!b.list[id]&&typeof x?.n==='string'&&Math.abs(x.a)<=90&&Math.abs(x.o)<=180){b.list[id]={n:x.n.slice(0,60),a:x.a,o:x.o};ch++}}if(ch)await col.doc('places').set(b);
    for(const id in f.docs){if(!/^p-\d{4}-\d\d$/.test(id))continue;const c=structuredClone(docs[id]||{}),A=f.docs[id]?.at;c.at??={};for(const d in A||{})if(/^([1-9]|[12]\d|3[01])$/.test(d))for(const p of P)if(b.list[A[d]?.[p]]&&!c.at[d]?.[p])(c.at[d]??={})[p]=A[d][p];await col.doc(id).set(c)}}
@@ -722,7 +742,7 @@ const boxS=new Spring(0,y=>$('co-b').style.transform=`translateY(${y}px)`,.5,.84
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function rest(el){let a='',n=0;for(const t0=performance.now();performance.now()-t0<1500;){const q=el.getBoundingClientRect(),b=[q.x,q.y,q.width,q.height].map(Math.round).join();n=b===a?n+1:0;a=b;if(n>4&&!deck.f&&!card.f)break;await wait(30)}return el.getBoundingClientRect()}
 const placeOf=el=>N.contains(el)?-1:U.contains(el)?1:0;
-const spot={rows:()=>document.querySelector('.row.ex')||$('r-Fajr'),clocks:()=>document.querySelector('#home>.card'),bar:()=>document.querySelector('#today .bar'),'th-l':()=>$('th-l').closest('.card'),'hj-p':()=>$('hj-p').closest('.mi')};
+const spot={'open-rm':()=>$('open-rm').closest('.card'),rows:()=>document.querySelector('.row.ex')||$('r-Fajr'),clocks:()=>document.querySelector('#home>.card'),bar:()=>document.querySelector('#today .bar'),'th-l':()=>$('th-l').closest('.card'),'hj-p':()=>$('hj-p').closest('.mi')};
 const TOUR=window.GUIDE.tour;
 const val=v=>typeof v==='function'?v(lady(),me?.name):v;
 async function coStep(i){
@@ -777,7 +797,7 @@ async function speak(text,extra,line){const k=++gB,d=put('sb dt',...[1,2,3].map(
 async function answer(t){
  if(t.tour){$('gd').close();return setTimeout(tour,420)}
  const show=()=>{$('gd').close();setTimeout(()=>coach([{s:t.s,t:t.t,x:t.a,last:1}]),420)};
- await speak(val(t.a),t.s?btn(t.id==='suggest'||t.id==='remind'?'Write to the developer':'Show me',t.s==='open-sg'?()=>{$('gd').close();setTimeout(openSg,420)}:show,'gold'):null)}
+ await speak(val(t.a),t.s?btn(t.id==='suggest'?'Write to the developer':'Show me',t.s==='open-sg'?()=>{$('gd').close();setTimeout(openSg,420)}:show,'gold'):null)}
 async function reply(q){
  const f=q.toLowerCase();if(/^(salam|salaam|assalam|aslam|asalam|hi|hello|hey)\b/.test(f)&&f.split(' ').length<5){act($('gd-f'),'wave',2200);await speak(window.GUIDE.SAY.salam);return chips(window.GUIDE.first.slice(1,5).map(byId))}
  if(/\b(thanks|thank|shukriya|jazak\w*)\b/.test(f))return speak(window.GUIDE.SAY.thanks);
@@ -790,10 +810,102 @@ function openGuide(){hush();gB++;$('gd-l').replaceChildren();$('gd-i').value='';
  const p=document.createElement('span');put('sb',p);say2(p,`Salam, ${me.name}. What can I help you with?`,$('gd-f'),window.GUIDE.SAY.hi);chips(l.map(byId))}
 $('gd-x').onclick=()=>$('gd').close();$('gd-q').onsubmit=e=>{e.preventDefault();const q=$('gd-i').value.trim();if(!q)return;$('gd-i').value='';put('sb me',q);reply(q)};
 
+// ---- Ramadan. One document a year, f-<Islamic year> {f:{day:'k' kept,'m' missed,'e' excused},t:{day:1 taraweeh},mu: made up}.
+const FN={k:'Kept',m:'Missed',e:'Excused'};
+// The first day of this Ramadan, or of the next one, and its length.
+let rzM=null;function ram(){const td=today(),key=td+city.c+adjOf();if(rzM?.key===key)return rzM;const h=hijriOf(td);let a=td;if(h.m===9)a=td-h.d+1;else while(true){const x=hijriOf(a);if(x.m===9&&x.d===1)break;a++}let n=29;if(hijriOf(a+29).m===9)n=30;return rzM={key,a,n,y:hijriOf(a).y,on:h.m===9,left:a-td}}
+const fid=()=>'f-'+ram().y,fd=()=>docs[fid()]||{};let rzS=null;
+const cd=ms=>{const s=Math.max(0,Math.floor(ms/1000)),t=v=>String(v).padStart(2,'0');return`${Math.floor(s/3600)}:${t(Math.floor(s/60)%60)}:${t(s%60)}`};
+function ramTick(now){
+ const R=ram(),show=ready&&!!me&&(R.on||R.left<=10);if($('ram').hidden===show)$('ram').hidden=!show;if(!show)return;
+ const td=today(),d=R.on?td-R.a+1:1,t=times(R.on?td:R.a),n=times(td+1),last=d>=R.n;
+ const set=(i,x)=>{if($(i).textContent!==x)$(i).textContent=x};set('ram-t',R.on?`Ramadan, day ${d}`:`Ramadan in about ${R.left} day${R.left>1?'s':''}`);set('ram-s',clock(t.Fajr));set('ram-i',clock(t.Maghrib));
+ set('ram-c',!R.on?'Times for the first day':now<t.Fajr?`Sehri ends in ${cd(t.Fajr-now)}`:now<t.Maghrib?`Iftar in ${cd(t.Maghrib-now)}`:last?'Ramadan Mubarak':`Sehri ends in ${cd(n.Fajr-now)}`);
+ const k=R.on+'|'+d+'|'+(fd().f?.[d]||'')+(fd().t?.[d]||'');if($('ram-b')._k===k)return;$('ram-b')._k=k;$('ram-b').replaceChildren(...(R.on?[pbtn('Fast kept',fd().f?.[d]==='k',()=>setFast(d,'k')),pbtn('Taraweeh prayed',fd().t?.[d]===1,()=>setTar(d))]:[]),btn('Open Ramadan',openRz))}
+const pbtn=(t,on,f)=>{const b=btn(t,f);b.setAttribute('aria-pressed',!!on);return b};
+const setFast=(d,v)=>store(fid(),c=>{c.f??={};if(c.f[d]===v)delete c.f[d];else c.f[d]=v}),setTar=d=>store(fid(),c=>{c.t??={};if(c.t[d])delete c.t[d];else c.t[d]=1});
+function rzPaint(){
+ const R=ram(),F=fd(),td=today(),cur=R.on?td-R.a+1:0,day=x=>df(R.a+x-1,{weekday:'short',day:'numeric',month:'short'});rzS=Math.min(rzS??Math.max(1,cur),R.n);
+ $('rz-h').textContent=`Ramadan ${R.y}`;$('rz-p').textContent=R.on?`Day ${cur}. ${df(td,{weekday:'long',day:'numeric',month:'long'})}`:`Begins in about ${R.left} day${R.left>1?'s':''}, around ${df(R.a,{day:'numeric',month:'long'})}. It depends on the moon.`;
+ const v=Object.values(F.f||{}),kept=v.filter(x=>x==='k').length,miss=v.filter(x=>x!=='k').length,mu=Math.min(F.mu||0,miss),tar=Object.keys(F.t||{}).length;
+ $('rz-n').textContent=R.on||v.length?`${kept} kept, ${tar} night${tar===1?'':'s'} of taraweeh.`:'You can mark each fast here once Ramadan begins.';
+ $('rz-g').replaceChildren(...Array.from({length:R.n},(_,i)=>{const d=i+1,b=btn(d,()=>{rzS=d;rzPaint()},(F.f?.[d]||'')+(F.t?.[d]?' tw1':''));b.disabled=d>cur;b.setAttribute('aria-pressed',R.on&&d===rzS);b.setAttribute('aria-label',`Day ${d}, ${FN[F.f?.[d]]||'not marked'}`);return b}));
+ const box=document.createElement('div');box.className='chs';if(R.on){box.append(...Object.keys(FN).map(k=>pbtn(FN[k],F.f?.[rzS]===k,()=>setFast(rzS,k))),pbtn('Taraweeh',F.t?.[rzS]===1,()=>setTar(rzS)))}
+ const h=document.createElement('p');h.className='muted';h.style.marginTop='12px';h.textContent=R.on?`Day ${rzS}, ${day(rzS)}`:'';$('rz-d').replaceChildren(...(R.on?[h,box]:[]));
+ // Fasts to make up, from this Ramadan and the one before.
+ const O=[R.y,R.y-1].map(y=>({y,F:docs['f-'+y]||{}})).map(x=>({y:x.y,l:Object.values(x.F.f||{}).filter(z=>z!=='k').length-(x.F.mu||0)})).filter(x=>x.l>0);
+ $('rz-o').replaceChildren(...O.map(x=>{const d=document.createElement('div'),p=document.createElement('p'),m=document.createElement('small');d.className='owe';d.style.marginTop='14px';p.textContent=`${x.l} fast${x.l>1?'s':''} to make up`;m.textContent=`From Ramadan ${x.y}`;p.append(m);d.append(p,btn('Made one up',()=>store('f-'+x.y,c=>{c.mu=(c.mu||0)+1})));return d}));
+ $('rz-t').innerHTML='<tr><th>Day</th><th>Date</th><th>Sehri ends</th><th>Iftar</th></tr>'+Array.from({length:R.n},(_,i)=>{const t=times(R.a+i);return`<tr${i+1===cur?' class="now"':''}><td>${i+1}</td><td>${day(i+1)}</td><td>${clock(t.Fajr)}</td><td>${clock(t.Maghrib)}</td></tr>`}).join('')}
+const openRz=()=>{rzS=null;$('rz').showModal();$('rz').scrollTop=0;rzPaint()};$('open-rz').onclick=openRz;$('rz-x').onclick=()=>$('rz').close();
+
+// ---- Past qaza: qz {n:{Fajr:days,…,Witr}, d:{Fajr: made up}}
+const QP=()=>[...P,...(docs.qz?.n?.Witr?['Witr']:[])],num=(i,max)=>Math.max(0,Math.min(max,Math.floor(+$(i).value)||0));let qzW=true;
+const qzDays=()=>{const m=num('qz-y',80)*12+num('qz-mo',11);return Math.max(0,Math.round(m*30.4375-m*(lady()?num('qz-e',15):0)))};
+const qzSay=()=>{const d=qzDays(),k=d*(qzW?6:5);$('qz-say').textContent=d?`${d.toLocaleString('en-US')} days, ${k.toLocaleString('en-US')} namaz`:''};
+for(const i of['qz-y','qz-mo','qz-e'])$(i).oninput=qzSay;$('qz-w').onclick=()=>{qzW=!qzW;$('qz-w').setAttribute('aria-checked',qzW);qzSay()};
+const qzLeft=()=>{const q=docs.qz;return q?.n?Object.keys(q.n).reduce((a,k)=>a+Math.max(0,q.n[k]-(q.d?.[k]||0)),0):0};
+const qzAdd=(k,v)=>store('qz',c=>{c.d??={};for(const n of k)c.d[n]=Math.max(0,Math.min(c.n[n],(c.d[n]||0)+v))});
+function qzPaint(edit){
+ const q=docs.qz,on=q?.n&&!edit;$('qz-f').hidden=!!on;$('qz-l').hidden=!on;$('qz-el').hidden=!lady();$('qz-w').setAttribute('aria-checked',qzW);$('qz-c').hidden=!q?.n;if(!on)return qzSay();
+ const K=QP(),all=K.reduce((a,k)=>a+q.n[k],0),left=qzLeft(),f=v=>v.toLocaleString('en-US');
+ const p=document.createElement('p');p.className='muted';p.textContent=left?`${f(left)} left of ${f(all)}. ${f(all-left)} made up, Alhamdulillah.`:'All made up. Alhamdulillah.';
+ $('qz-l').replaceChildren(p,(()=>{const a=document.createElement('div');a.className='act';const b=btn('Made up one full day',()=>qzAdd(K,1),'gold');b.disabled=!left;a.append(b);return a})(),...K.map(k=>{const d=document.createElement('div'),t=document.createElement('p'),b=document.createElement('b'),m=document.createElement('small'),x=q.d?.[k]||0;d.className='qr num';d.style.marginTop='6px';b.textContent=k;m.textContent=`${f(q.n[k]-x)} left`;t.append(b,m);const tr=document.createElement('div'),i=document.createElement('i');tr.className='track';i.style.width=(q.n[k]?x/q.n[k]*100:0)+'%';tr.append(i);const u=btn('Undo',()=>qzAdd([k],-1)),z=btn('Made up',()=>qzAdd([k],1));u.disabled=!x;z.disabled=x>=q.n[k];d.append(t,u,z,tr);return d}),
+  (()=>{const a=document.createElement('div');a.className='act';a.append(btn('Change the count',()=>qzPaint(true)));return a})())}
+$('qz-f').onsubmit=async e=>{e.preventDefault();const d=qzDays();if(!d){$('qz-say').textContent='Enter years or months first.';return}
+ await store('qz',c=>{c.n={};for(const n of[...P,...(qzW?['Witr']:[])])c.n[n]=d;c.d??={};for(const k in c.d)if(c.n[k]===undefined)delete c.d[k];else c.d[k]=Math.min(c.d[k],d)});qzPaint();$('qz').scrollTop=0};
+$('open-qz').onclick=()=>{$('qz').showModal();$('qz').scrollTop=0;qzPaint();document.activeElement?.blur()};$('qz-x').onclick=()=>$('qz').close();$('qz-c').onclick=()=>qzPaint();
+
+// ---- Reminders and the widget: the page works out the times, the phone keeps them for 45 days.
+const RM=()=>({az:false,j:0,off:[],r:false,...docs.rem});let rpT,rpL='';
+function replan(){if(!window.NamazAlarm)return;clearTimeout(rpT);rpT=setTimeout(()=>{if(!ready||!me)return;
+ const o=RM(),td=today(),now=Date.now(),ev=[],nx=[],L=lady();
+ for(let d=td;d<td+45;d++){const t=times(d),h=hijriOf(d);
+  for(const n of P){const nm=label(n,d),on=!o.off.includes(n),jt=due(n,d);if(jt>now)nx.push([jt,nm,clock(jt)]);
+   if(on&&o.az&&t[n]>now)ev.push([t[n],1,n==='Maghrib'&&h.m===9&&o.r?'Iftar and Maghrib':`${nm} has begun`,L?`Azan time in ${city.n}, ${clock(t[n])}`:`Jamaat is at ${clock(jt)}`]);
+   else if(n==='Maghrib'&&h.m===9&&o.r&&t[n]>now)ev.push([t[n],3,'Iftar time','May Allah accept your fast.']);
+   if(on&&o.j&&!L){const at=jt-o.j*6e4;
+    // Jamaat close behind the azan, as at Maghrib: the azan is the reminder.
+    if(at<=t[n]+6e4){if(!o.az&&!(o.r&&h.m===9&&n==='Maghrib')&&t[n]>now)ev.push([t[n],1,`${nm} has begun`,`Jamaat is at ${clock(jt)}`])}else if(at>now)ev.push([at,2,`${nm} jamaat in ${o.j} minutes`,`Jamaat is at ${clock(jt)}`])}}
+  if(h.m===9&&o.r&&t.Fajr-27e5>now)ev.push([t.Fajr-27e5,3,'Sehri',`Sehri ends at ${clock(t.Fajr)}`])}
+ ev.sort((a,b)=>a[0]-b[0]);if(ev.length)ev.push([lt(td+45,600),3,'Namaz reminders have paused','Open the app to start them again.']);
+ const v=TH.v,p=JSON.stringify({ev,nx,w:{l:L?'Next namaz':'Next jamaat',in:'in %s',c:[v[0],v[4],v[5],v[6]]}});if(p===rpL)return;rpL=p;window.NamazAlarm.plan(p)},900)}
+function rmPaint(){const o=RM(),any=o.az||o.j||o.r;$('rm-s').textContent=window.WEB?'Android app only':any?[o.az&&'At azan',o.j&&!lady()&&`${o.j} minutes before jamaat`,o.r&&'Sehri and iftar'].filter(Boolean).join(', '):'Off';
+ $('rm-az').setAttribute('aria-checked',o.az);$('rm-r').setAttribute('aria-checked',o.r);$('rm-jw').hidden=lady();
+ $('rm-j').replaceChildren(...[0,5,10,15,20,30].map(m=>pbtn(m?`${m} minutes`:'Off',o.j===m,()=>rmSet(c=>{c.j=m},m>0))));
+ $('rm-p').replaceChildren(...P.map(n=>pbtn(n,!o.off.includes(n),()=>rmSet(c=>{c.off=o.off.includes(n)?o.off.filter(x=>x!==n):[...o.off,n]}))))}
+let rmQ=null;window.onNotif=ok=>{const q=rmQ;rmQ=null;q?.(ok)};
+const mayRing=()=>new Promise(ok=>{if(window.NamazAlarm.allowed())return ok(true);rmQ=ok;window.NamazAlarm.ask()});
+async function rmSet(f,need){tap();if(need&&!await mayRing()){$('rm-say').textContent='Notifications are not allowed for this app. Tap Phone settings to allow them.';return}
+ $('rm-say').textContent='';await store('rem',c=>{Object.assign(c,{...RM(),...c});f(c)});rmPaint()}
+$('rm-az').onclick=()=>rmSet(c=>{c.az=!c.az},!RM().az);$('rm-r').onclick=()=>rmSet(c=>{c.r=!c.r},!RM().r);
+$('rm-t').onclick=async()=>{tap();if(!await mayRing()){$('rm-say').textContent='Notifications are not allowed for this app. Tap Phone settings to allow them.';return}window.NamazAlarm.test('This is how reminders look','Namaz will remind you like this.');$('rm-say').textContent='Sent. Look at the top of your screen in a few seconds.'};
+$('rm-o').onclick=()=>window.NamazAlarm.settings();
+$('open-rm').onclick=()=>{$('rm-web').hidden=!window.WEB;$('rm-b').hidden=!!window.WEB;$('rm-say').textContent='';rmPaint();$('rm').showModal();$('rm').scrollTop=0};$('rm-x').onclick=()=>$('rm').close();
+if(window.NamazAlarm?.canPin?.()){$('open-wg').hidden=false;$('open-wg').onclick=()=>{tap();replan();window.NamazAlarm.pin()}}
+
+// ---- A picture of the month, drawn on the phone.
+let shN=true,shB='';
+async function shDraw(){
+ const v=TH.v,c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=1080,H=c.height=1350;const ms=(()=>{const q=D(today());return Date.UTC(q.getUTCFullYear(),q.getUTCMonth()+mon,1)/DAY})(),y=D(ms),len=new Date(Date.UTC(y.getUTCFullYear(),y.getUTCMonth()+1,0)).getUTCDate(),pad=(y.getUTCDay()+6)%7;
+ try{await Promise.all([document.fonts.load(`60px "${TH.f}"`),document.fonts.load('30px Figtree')])}catch{}
+ x.fillStyle=v[0];x.fillRect(0,0,W,H);
+ try{const o=document.createElementNS('http://www.w3.org/2000/svg','svg');o.setAttribute('viewBox','0 0 360 215');o.setAttribute('width',1080);o.setAttribute('height',645);o.innerHTML=window.sceneOf(tid,'z');const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(o)],{type:'image/svg+xml'})),i=new Image;await new Promise((a,b)=>{i.onload=a;i.onerror=b;i.src=u});x.fillStyle=TH.sky;x.fillRect(0,0,W,520);x.drawImage(i,0,-112);URL.revokeObjectURL(u)}catch{}
+ x.fillStyle=v[0];x.beginPath();x.roundRect(0,500,W,900,60);x.fill();x.textAlign='center';
+ const T=(t,px,yy,col,f)=>{let z=px;do{x.font=`${f==='b'?'600 ':''}${z}px ${f==='s'?`"${TH.f}",serif`:'Figtree,sans-serif'}`;z-=2}while(x.measureText(t).width>W-120&&z>20);x.fillStyle=col;x.fillText(t,W/2,yy)};
+ T(df(ms,{month:'long',year:'numeric'}),74,600,v[4],'s');if(shN&&me)T(me.name,36,650,v[6]);
+ const n={j:0,t:0,q:0};for(let d=ms;d<ms+len;d++)for(const p of P){const k=get(d,p);if(k in n)n[k]++}
+ const S=(lady()?['t','j','q']:['j','t','q']),col={j:v[8],t:v[9],q:v[10]};S.forEach((k,i)=>{const cx=W*(i+.5)/3*.86+W*.07;x.fillStyle=col[k];x.font=`84px "${TH.f}",serif`;x.fillText(n[k],cx,762);x.fillStyle=v[6];x.font='32px Figtree,sans-serif';x.fillText(tx(ST[k]),cx,808)});
+ const gx=130,gw=(W-2*gx)/7,gy=862,gh=68;for(let i=0;i<len;i++){const q=i+pad,cx=gx+gw*(q%7+.5),cy=gy+gh*Math.floor(q/7);x.fillStyle=v[5];x.font='26px Figtree,sans-serif';x.fillText(i+1,cx,cy+18);P.forEach((p,j)=>{const k=get(ms+i,p);x.beginPath();x.arc(cx-32+j*16,cy+38,5.6,0,7);x.fillStyle=col[k]||v[5]+'33';x.fill()})}
+ T(tx('Alhamdulillah for every namaz'),32,1300,v[3]);return c.toDataURL('image/png')}
+const tx=t=>window.tr?.(t)??t;
+const shShow=async()=>{$('sh-n').setAttribute('aria-checked',shN);shB=await shDraw();$('sh-i').src=shB};
+$('share').onclick=()=>{$('sh-say').textContent='';$('sh').showModal();$('sh').scrollTop=0;shShow()};$('sh-x').onclick=()=>$('sh').close();$('sh-n').onclick=()=>{shN=!shN;shShow()};
+$('sh-go').onclick=()=>{if(shB&&!window.NamazFile?.share?.(shB.split(',')[1],'My namaz.png'))$('sh-say').textContent='This phone could not open sharing.'};
+
 // ---- Where I pray: off until turned on, and kept only on this phone.
 // places {on, list:{id:{n,a,o}}} and one document a month, p-YYYY-MM {at:{day:{Fajr:id}}}.
 const pid=d=>'p-'+D(d).toISOString().slice(0,7);
-function store(id,edit){queue=queue.then(async()=>{const c=structuredClone(docs[id]||{});edit(c);try{await col.doc(id).set(c);docs[id]=c}catch(e){say('That place was not saved. Please try again.')}paint();if($('mp').open)mpPaint()});return queue}
+function store(id,edit){queue=queue.then(async()=>{const c=structuredClone(docs[id]||{});edit(c);try{await col.doc(id).set(c);docs[id]=c}catch(e){say('That place was not saved. Please try again.')}paint();if($('mp').open)mpPaint();if($('rz').open)rzPaint();if($('qz').open&&$('qz-f').hidden)qzPaint();ramTick(Date.now())});return queue}
 const setPlace=(d,n,id)=>store(pid(d),c=>{const x=(c.at??={})[dom(d)]??={};if(id)x[n]=id;else delete x[n]});
 const metres=(a,b)=>{const y=(a.a-b.a)*111195,x=(a.o-b.o)*111195*Math.cos(a.a*rad);return Math.hypot(x,y)};
 // One look at the phone's location: {a,o,r} or {why}. ask: the phone may show its permission question.
@@ -886,7 +998,7 @@ let sent=sgLoad(),kind='Idea',busy=null;
 const setKind=k=>{kind=k;document.querySelectorAll('#sg-k button').forEach((b,i)=>{b.setAttribute('aria-pressed',b.dataset.k===k);if(b.dataset.k===k)$('sg-k').style.setProperty('--at',i)})};setKind('Idea');
 $('sg-k').onclick=e=>{const b=e.target.closest('button');if(b)setKind(b.dataset.k)};
 function sgPaint(){$('sg-old').hidden=!sent.length;$('sg-list').replaceChildren(...sent.slice().reverse().map(x=>{const d=document.createElement('div'),p=document.createElement('p'),m=document.createElement('small');p.textContent=x.text;m.textContent=x.kind+', '+new Date(x.at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+(x.wait?', waiting to send':'');d.append(p,m);return d}))}
-async function sgPost(x){const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Namaz app: new '+x.kind.toLowerCase(),from_name:'Namaz app',type:x.kind,message:x.text,name:x.name||'Not given',contact:x.contact||'Not given',app:window.WEB?'iPhone or web, 12':'Android 12'})}),j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw Error('refused')}finally{clearTimeout(t)}}
+async function sgPost(x){const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Namaz app: new '+x.kind.toLowerCase(),from_name:'Namaz app',type:x.kind,message:x.text,name:x.name||'Not given',contact:x.contact||'Not given',app:window.WEB?'iPhone or web, 13':'Android 13'})}),j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw Error('refused')}finally{clearTimeout(t)}}
 // One run at a time; a message sent meanwhile is picked up by the same run.
 function flush(){return busy??=(async()=>{try{for(let x;x=sent.find(x=>x.wait);){await sgPost(x);delete x.wait;sgSave()}}catch{}finally{busy=null;sgPaint()}})()}
 const openSg=()=>{$('sg-n').value||=me?.name||'';$('sg-say').textContent='';sgPaint();$('sg').showModal();$('sg').scrollTop=0;document.activeElement?.blur()};
@@ -911,8 +1023,8 @@ async function connect(){
  col=db.collection('data/users/'+id);
  col.onSnapshot(s=>{
   docs={};for(const x of s.docs){if(x.id==='settings'){const v=x.data();if(goodCfg(v))cfg=v}else if(x.id==='profile'){const v=x.data();if(!me&&goodMe(v))applyMe(v)}else{docs[x.id]=x.data();if(x.id==='prefs'&&Number.isInteger(docs.prefs?.hj))hadj=docs.prefs.hj}}
-  if(!s.metadata.fromCache){clearTimeout(slow);if(!ready){ready=true;say('');welcome();setTimeout(()=>{if(!co)giShow()},1500);if(!me)openProf();else if(!(docs.prefs?.v>=12)){const old=!(docs.prefs?.v>=10);setTimeout(()=>{if(!document.querySelector('dialog[open]')&&!pos)old?hint('Meet Salim, your new guide. Want a quick look around?','Show me',tour):hint('New: a private map of where you pray, and Jummah times.','Show me',()=>coach([{...TOUR.find(t=>t.s==='two'),last:1}]))},1700);col.doc('prefs').set({...docs.prefs,v:12}).catch(()=>{})}}}
-  lastMin=-1;tick();
+  if(!s.metadata.fromCache){clearTimeout(slow);if(!ready){ready=true;say('');welcome();setTimeout(()=>{if(!co)giShow()},1500);if(!me)openProf();else if(!(docs.prefs?.v>=13)){const old=!(docs.prefs?.v>=10);setTimeout(()=>{if(!document.querySelector('dialog[open]')&&!pos)old?hint('Meet Salim, your new guide. Want a quick look around?','Show me',tour):hint(window.WEB?'New: a Ramadan page, a past qaza counter and more.':'New: reminders, a widget, a Ramadan page and more.','Show me',()=>coach([{...TOUR.find(t=>t.s==='open-rm'),last:1}]))},1700);col.doc('prefs').set({...docs.prefs,v:13}).catch(()=>{})}}}
+  lastMin=-1;tick();replan();
  },()=>{clearTimeout(slow);ready=false;say('Your record is not available right now. Close and reopen the page.');paint()});
 }
 const start=s=>{if(s&&Number.isInteger(s.sel)){sel=Math.min(s.sel,today());range=s.range;mon=s.mon}tick();setInterval(tick,1000);if(s?.form)openSet(s.form);connect().catch(()=>say('Your record is not available right now. Close and reopen the page.'))};

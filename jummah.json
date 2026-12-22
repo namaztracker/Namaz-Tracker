@@ -1,5 +1,5 @@
 {
- "v": 1,
+ "v": 2,
  "checked": "December 2026",
  "cities": [
   {
@@ -48,21 +48,33 @@
    "a": 31.55,
    "o": 74.344,
    "z": "Asia/Karachi",
-   "note": "Khutbahs in Lahore usually start between 1:00 and 1:30. We could not confirm exact times for these masjids.",
+   "note": "Most masjids in Lahore hold Jummah between 1:15 and 2:00.",
    "list": [
     {
      "n": "Badshahi Masjid",
      "ar": "Walled City",
-     "q": "u"
-    },
-    {
-     "n": "Data Darbar Masjid",
-     "ar": "Data Darbar Road",
-     "q": "u"
+     "j": "13:30",
+     "x": "One directory says 12:30, so please check first.",
+     "q": "d",
+     "u": "https://jummatime.com/jumma-time/lahore.html"
     },
     {
      "n": "Grand Jamia Masjid",
      "ar": "Bahria Town",
+     "j": "13:30",
+     "q": "d",
+     "u": "https://lahoreprayertimes.com/prayer-times-by-area-in-lahore/"
+    },
+    {
+     "n": "Jama Masjid Block K",
+     "ar": "Model Town",
+     "j": "14:00",
+     "q": "d",
+     "u": "https://jamaat360.com/pakistan-1/lahore-4/model-town-12702/jama-masjid-46232"
+    },
+    {
+     "n": "Data Darbar Masjid",
+     "ar": "Data Darbar Road",
      "q": "u"
     }
    ]
