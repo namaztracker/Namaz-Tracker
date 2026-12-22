@@ -84,9 +84,16 @@ button{transition:scale var(--tp) var(--pop),background-color .22s,border-color 
 .gate{position:relative;overflow:hidden}.gate svg{display:block;width:100%;height:clamp(230px,64vw,400px)}
 .gate .ic{position:absolute;top:14px;left:14px;font-size:26px}.gate div{position:absolute;inset:auto 0 9%;text-align:center;opacity:0;translate:0 16px;transition:opacity .5s .4s,translate var(--te) .4s var(--ease)}.open .gate div{opacity:1;translate:0}.gate h2{font-size:31px;line-height:1.05}.gate p{color:var(--ink);font-size:14px;margin-top:5px}
 .lf{transform-origin:105px 0}.rf{transform-origin:255px 0}.leaf{transition:transform 1.15s cubic-bezier(.45,0,.1,1) .1s}.open .leaf{transform:scaleX(.14)}
-.dl{padding-top:4px}.dl>h3{font-size:22px;padding:13px 16px;margin-top:14px;border-radius:var(--rb)}
+.dl{padding-top:4px;padding-bottom:110px}.dl>h3{font-size:22px;padding:13px 16px;margin-top:14px;border-radius:var(--rb)}
 .dua{border-radius:var(--rc);padding:18px;margin-top:12px}.dua h4{font-size:20px}
 .ar{font-family:Amiri,serif;font-size:27px;line-height:2.15;text-align:center;margin:10px 0 8px;white-space:pre-line;word-spacing:0}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.spk{flex:none;width:52px;height:52px;border-radius:50%;padding:0;display:grid;place-items:center;border-color:var(--gold);color:var(--gold)}.spk svg{width:25px;height:25px}.spk .eq,.spk.on .hp{display:none}.spk.on .eq{display:block}.spk.on{background:var(--gold);color:var(--on)}
+.eq rect{transform-box:fill-box;transform-origin:50% 100%;animation:eq .9s ease-in-out infinite alternate;animation-play-state:paused}.eq rect:nth-child(2){animation-delay:-.5s}.eq rect:nth-child(3){animation-delay:-.2s}.eq rect:nth-child(4){animation-delay:-.75s}.live .eq rect{animation-play-state:running}@keyframes eq{from{transform:scaleY(.25)}to{transform:none}}
+.dua{transition:box-shadow .35s}.dua.now{box-shadow:0 0 0 2px var(--gold),0 12px 30px #0003}
+#all{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:14px;font-weight:700;color:var(--gold)}#all svg{width:24px;height:24px}
+#pl{position:fixed;z-index:5;inset:auto 12px 16px;max-width:560px;margin:auto;border-radius:26px;padding:9px 10px 9px 18px;display:flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--gl);box-shadow:0 14px 40px #0006;overflow:hidden;transform:translateY(160%);visibility:hidden;transition:transform var(--te) var(--ease),visibility 0s var(--te)}#pl.up{transform:none;visibility:visible;transition:transform var(--te) var(--ease)}
+#pl div{flex:1}#pl b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pl small{color:var(--soft);font-size:14px;display:block;line-height:1.3}#pl button{flex:none;width:46px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:var(--gold)}#pl svg{width:24px;height:24px}#pl i{position:absolute;inset:auto 0 0;height:3px;background:var(--gold);transform-origin:0 50%;transform:scaleX(0)}
 .why{color:var(--soft);font-size:14px;margin-top:9px}.ref{color:var(--gold);font-size:14px;font-weight:600;margin-top:3px}
 .cnt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:56px;margin-top:10px;padding:6px 16px;font-weight:600;text-align:left}.cnt .ar{font-size:23px;line-height:1.7;margin:0}.cnt small{display:block;color:var(--soft);font-weight:400;font-size:14px}.cnt i{font:400 22px/1 var(--serif);font-variant-numeric:lining-nums;color:var(--gold);white-space:nowrap}.cnt.ok{background:var(--gold);border-color:var(--gold)}.cnt.ok,.cnt.ok *{color:var(--on)}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--rm)}.seg button{border:0;border-radius:var(--rm);padding:0;font-size:15px}.seg{position:relative}.seg::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(100%/3);border-radius:var(--rm);background:var(--gold);transform:translateX(calc(var(--at,0)*100%));transition:transform var(--te) var(--ease)}.seg button{position:relative}.seg button[aria-pressed=true]{color:var(--on);font-weight:700}
@@ -203,6 +210,7 @@ window.GATE=new Promise(go=>{const s=navigator.standalone||matchMedia('(display-
  <label class="lab" for="p-city">City</label><input type="text" id="p-city" placeholder="Type your city" autocomplete="off" spellcheck="false"><div id="hits"></div><div id="p-prev" hidden></div>
  <details><summary>Calculation settings</summary><label class="lab" for="p-asr" style="margin-top:6px">Asr time</label><select id="p-asr"><option value="2">Hanafi (later)</option><option value="1">Shafi, Maliki, Hanbali (earlier)</option></select><label class="lab" for="p-meth">Fajr and Isha method</label><select id="p-meth"></select></details>
  <p id="p-err" role="alert"></p><div class="act"><button type="button" id="p-x">Cancel</button><button class="gold" id="p-ok">Save</button></div><button type="button" id="p-load" style="width:100%;margin-top:12px;border-color:transparent;color:var(--gold)">I have a backup to restore</button></form></dialog>
+<div id="pl" role="region" aria-label="Recitation" inert><div><b id="pl-t"></b><small id="pl-s" role="status"></small></div><button id="pl-p" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><path id="pl-i" d="M7 5H10.500V19H7ZM13.500 5H17V19H13.500Z"/></svg></button><button id="pl-n" aria-label="Next dua"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5L15 12L5 19ZM16 5H19V19H16Z"/></svg></button><button id="pl-x" aria-label="Stop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M6.500 6.500L17.500 17.500M17.500 6.500L6.500 17.500"/></svg></button><i id="pl-b"></i></div>
 <div id="toast" role="status" hidden><span id="toast-t"></span><button id="toast-u">Undo</button></div>
 
 <script>
@@ -543,9 +551,38 @@ $('th-l').onclick=e=>{const b=e.target.closest('.th');if(!b)return;const id=b.da
 // ---- Duas after namaz
 const GR=[['all','After every farz namaz','From Hisn al-Muslim, a well-known collection of masnoon duas.'],['fajr','Also after Fajr',''],['fm','Also after Fajr and Maghrib','']];
 const cntB=(ar,en,n)=>`<button class="cnt" data-n="${n}" data-c="0"><span>${ar?`<span class="ar" lang="ar" dir="rtl">${ar}</span>`:''}<small>${en}</small></span><i class="num">0 / ${n}</i></button>`;
-$('d-list').innerHTML=GR.map(([g,t,s])=>`<h3 class="glass">${t}</h3>`+window.DUAS.filter(d=>d.g===g).map(d=>`<article class="dua glass"><h4>${d.t}</h4>${d.c?d.c.map(([a,m,n])=>cntB(a,m,n)).join(''):''}<p class="ar" lang="ar" dir="rtl">${d.a}</p><p class="mean">${d.m}</p>${d.n>1?cntB('','Tap to count',d.n):''}<p class="why">${d.s}</p><p class="ref">${d.r}</p></article>`).join('')).join('')+'<p class="why dua glass">From Hisn al-Muslim, a well-known collection of masnoon duas. Meanings are in plain English to help understanding. For rulings, ask a scholar you trust.</p>';
+const spkI='<svg class="hp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V14.500H7.500L12 18.500V5.500L7.500 9.500Z" fill="currentColor" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/><path d="M15.500 9A4.300 4.300 0 0 1 15.500 15M18 6.300A8 8 0 0 1 18 17.700" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"/></svg>';
+$('d-list').innerHTML=`<button id="all" class="glass">${spkI}Listen to all</button>`+GR.map(([g,t,s])=>`<h3 class="glass">${t}</h3>`+window.DUAS.filter(d=>d.g===g).map(d=>`<article class="dua glass" id="du-${window.DUAS.indexOf(d)}"><div class="dh"><h4>${d.t}</h4><button class="spk" data-au="${window.DUAS.indexOf(d)}" aria-label="Listen to ${d.t}">${spkI}<svg class="eq" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="5" width="2.600" height="14" rx="1.300"/><rect x="8.500" y="5" width="2.600" height="14" rx="1.300"/><rect x="13" y="5" width="2.600" height="14" rx="1.300"/><rect x="17.500" y="5" width="2.600" height="14" rx="1.300"/></svg></button></div>${d.c?d.c.map(([a,m,n])=>cntB(a,m,n)).join(''):''}<p class="ar" lang="ar" dir="rtl">${d.a}</p><p class="mean">${d.m}</p>${d.n>1?cntB('','Tap to count',d.n):''}<p class="why">${d.s}</p><p class="ref">${d.r}</p></article>`).join('')).join('')+'<p class="why dua glass">From Hisn al-Muslim, a well-known collection of masnoon duas. Meanings are in plain English to help understanding. For rulings, ask a scholar you trust. Recitation: Quran by Mahmoud Khalil al-Husary, from Al Quran Cloud; duas from hisnmuslim.com.</p>';
 const setCnt=(b,v)=>{const n=+b.dataset.n;b.dataset.c=v;b.classList.toggle('ok',v>=n);b.querySelector('i').textContent=v>=n?`✓ ${n}`:`${v} / ${n}`};
-$('d-list').onclick=e=>{const b=e.target.closest('.cnt');if(!b)return;const n=+b.dataset.n,v=+b.dataset.c>=n?0:+b.dataset.c+1;setCnt(b,v);if(v===n)window.NamazCompass?.buzz?.()};
+$('d-list').onclick=e=>{const p=e.target.closest('.spk,#all');if(p)return listen(p.id==='all'?-1:+p.dataset.au);const b=e.target.closest('.cnt');if(!b)return;const n=+b.dataset.n,v=+b.dataset.c>=n?0:+b.dataset.c+1;setCnt(b,v);if(v===n)window.NamazCompass?.buzz?.()};
+// ---- Listening. h: a dua from hisnmuslim.com, q: a verse of the Quran by its number, recited by al-Husary.
+const run=(a,b)=>Array.from({length:b-a+1},(_,i)=>'q'+(a+i)),AU=[['h66'],['h66'],['h67'],['h68'],['h69'],['h59'],['q262'],['q1',...run(6222,6225)],['q1',...run(6226,6230)],['q1',...run(6231,6236)],['h73'],['h72']];
+const far=k=>k[0]==='h'?`https://www.hisnmuslim.com/audio/ar/${k.slice(1)}.mp3`:`https://cdn.islamic.network/quran/audio/64/ar.husary/${k.slice(1)}.mp3`;
+const au=new Audio,blobs={};au.preload='auto';let pq=[],pi=0,pc=0,pr=0,pOn=false;
+// On Android the app fetches a recording once and keeps it, so it plays without internet later.
+const clip=k=>window.WEB?far(k):(blobs[k]??=fetch('audio/'+k+'.mp3').then(r=>{if(!r.ok)throw Error('no file');return r.blob()}).then(b=>URL.createObjectURL(b)).catch(e=>{delete blobs[k];throw e}));
+const PLAY='M7 4.500L19 12L7 19.500Z',PAUSE='M7 5H10.500V19H7ZM13.500 5H17V19H13.500Z';
+function plUi(msg){const d=pq[pi],on=d!==undefined;$('pl').classList.toggle('up',on);$('pl').inert=!on;$('duas').classList.toggle('live',on&&pOn);
+ document.querySelectorAll('.spk').forEach(b=>{const me=on&&+b.dataset.au===d;b.classList.toggle('on',me);b.setAttribute('aria-label',(me&&pOn?'Pause ':'Listen to ')+window.DUAS[b.dataset.au].t)});document.querySelectorAll('.dua').forEach(x=>x.classList.toggle('now',on&&x.id==='du-'+d));
+ if(!on)return;$('pl-t').textContent=window.DUAS[d].t+(d===0&&pq.length>1?' and Peace from Allah':'');$('pl-s').textContent=msg||(pOn?(pq.length>1?`${pi+1} of ${pq.length}`:'Playing'):'Paused');$('pl-i').setAttribute('d',pOn?PAUSE:PLAY);$('pl-p').setAttribute('aria-label',pOn?'Pause':'Play');$('pl-n').hidden=pq.length<2}
+async function sound(){
+ const me=++pr,k=AU[pq[pi]][pc];pOn=true;plUi(au.currentTime||pc?'':'Loading…');window.NamazUi?.awake?.(true);
+ try{const c=clip(k),u=typeof c==='string'?c:await c;if(me!==pr)return;au.src=u;await au.play();if(me!==pr)return;plUi();
+  const nx=AU[pq[pi]][pc+1]||AU[pq[pi+1]]?.[0];if(nx&&!window.WEB)clip(nx).catch(()=>{})}
+ catch(e){if(me!==pr||e?.name==='AbortError')return;pOn=false;window.NamazUi?.awake?.(false);plUi(e?.name==='NotAllowedError'?'Tap play to listen':'Could not play. Check your internet.')}}
+function goTo(i){pi=i;pc=0;$('pl-b').style.transform='scaleX(0)';if(pi>=pq.length)return hush();sound();const x=$('du-'+pq[pi]);if(pq.length>1&&x)$('duas').scrollTo({top:x.offsetTop-90,behavior:calm.matches?'auto':'smooth'})}
+function hush(){if(!pq.length)return;pr++;pq=[];pi=pc=0;pOn=false;au.pause();window.NamazUi?.awake?.(false);plUi()}
+function toggle(){if(!pq.length)return;tap();if(pOn){pr++;pOn=false;au.pause();window.NamazUi?.awake?.(false);plUi()}else if(au.src&&!au.error&&!au.ended&&au.currentTime>0){pOn=true;au.play().catch(()=>{pOn=false;plUi()});window.NamazUi?.awake?.(true);plUi()}else sound()}
+function listen(i){
+ if(i>=0&&pq[pi]===i&&pq.length)return toggle();tap();
+ if((window.NamazUi?.loud?.()??1)<.2)hint('Your volume is low. Turn it up with the side buttons.','OK',()=>{});
+ // The first recording holds both istighfar and the dua after it, so all of them together plays it once.
+ pq=i<0?window.DUAS.map((d,n)=>n).filter(n=>n!==1&&window.DUAS[n].g==='all'):[i];au.pause();goTo(0)}
+au.addEventListener('ended',()=>{if(!pOn)return;if(++pc<AU[pq[pi]].length)sound();else goTo(pi+1)});
+au.addEventListener('timeupdate',()=>{const n=AU[pq[pi]]?.length;if(n&&au.duration>0)$('pl-b').style.transform=`scaleX(${(pc+au.currentTime/au.duration)/n})`});
+au.addEventListener('pause',()=>{if(pOn&&!au.ended&&au.currentTime>0&&au.readyState>2&&au.currentTime<au.duration-.1){pOn=false;window.NamazUi?.awake?.(false);plUi()}});
+window.auPause=()=>{if(pOn)toggle()};$('pl-p').onclick=toggle;$('pl-n').onclick=()=>{tap();goTo(pi+1)};$('pl-x').onclick=()=>{tap();hush()};
+
 const H=[$('home'),$('backdrop')],U=$('duas'),N=$('menu'),R=$('rec'),dim=$('dim');let pos=0,recOn=false;
 function thumbs(){$('th-l').querySelectorAll('.th').forEach(b=>{const s=b.querySelector('svg');if(!s.firstChild)s.innerHTML=window.sceneOf(b.dataset.id,'p'+b.dataset.id);b.setAttribute('aria-pressed',b.dataset.id===tid)})}
 let mvT;const moving=on=>{clearTimeout(mvT);if(on)root.classList.add('mv');else mvT=setTimeout(()=>root.classList.remove('mv'),60)};
@@ -558,7 +595,7 @@ const deck=new Spring(0,v=>{
 function side(p,v=0){
  const was=pos;pos=p;if(p===-1)thumbs();moving(true);
  root.classList.toggle('open',p===1);root.classList.toggle('mopen',p===-1);U.inert=p!==1;N.inert=p!==-1;H[0].inert=$('dock').inert=p!==0;still();
- if(p!==was){tap();if(p){qiblaOff();const g=p===1?U:N;g.scrollTop=0;if(p===1)U.querySelectorAll('.cnt').forEach(b=>setCnt(b,0));enter([...g.querySelectorAll(p===1?'.dl>h3,.dua':'.pin>.card')].slice(0,4),{x:p*46,gap:60,wait:60,ms:640})}}
+ if(p!==was){tap();if(p!==1)hush();if(p){qiblaOff();const g=p===1?U:N;g.scrollTop=0;if(p===1)U.querySelectorAll('.cnt').forEach(b=>setCnt(b,0));enter([...g.querySelectorAll(p===1?'.dl>h3,.dua':'.pin>.card')].slice(0,4),{x:p*46,gap:60,wait:60,ms:640})}}
  deck.go(p,v,()=>{moving(false);if(!pos&&was===-1){after?.();after=null}});
 }
 window.duasOff=()=>pos?(side(0),true):false;$('fab').onclick=()=>side(1);$('d-back').onclick=()=>side(0);
@@ -613,7 +650,7 @@ let sent=sgLoad(),kind='Idea',busy=null;
 const setKind=k=>{kind=k;document.querySelectorAll('#sg-k button').forEach((b,i)=>{b.setAttribute('aria-pressed',b.dataset.k===k);if(b.dataset.k===k)$('sg-k').style.setProperty('--at',i)})};setKind('Idea');
 $('sg-k').onclick=e=>{const b=e.target.closest('button');if(b)setKind(b.dataset.k)};
 function sgPaint(){$('sg-old').hidden=!sent.length;$('sg-list').replaceChildren(...sent.slice().reverse().map(x=>{const d=document.createElement('div'),p=document.createElement('p'),m=document.createElement('small');p.textContent=x.text;m.textContent=x.kind+', '+new Date(x.at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+(x.wait?', waiting to send':'');d.append(p,m);return d}))}
-async function sgPost(x){const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Namaz app: new '+x.kind.toLowerCase(),from_name:'Namaz app',type:x.kind,message:x.text,name:x.name||'Not given',contact:x.contact||'Not given',app:window.WEB?'iPhone or web, 8':'Android 8'})}),j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw Error('refused')}finally{clearTimeout(t)}}
+async function sgPost(x){const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Namaz app: new '+x.kind.toLowerCase(),from_name:'Namaz app',type:x.kind,message:x.text,name:x.name||'Not given',contact:x.contact||'Not given',app:window.WEB?'iPhone or web, 9':'Android 9'})}),j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw Error('refused')}finally{clearTimeout(t)}}
 // One run at a time; a message sent meanwhile is picked up by the same run.
 function flush(){return busy??=(async()=>{try{for(let x;x=sent.find(x=>x.wait);){await sgPost(x);delete x.wait;sgSave()}}catch{}finally{busy=null;sgPaint()}})()}
 const openSg=()=>{$('sg-n').value||=me?.name||'';$('sg-say').textContent='';sgPaint();$('sg').showModal();$('sg').scrollTop=0;document.activeElement?.blur()};
