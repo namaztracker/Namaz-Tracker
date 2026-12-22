@@ -1,4 +1,4 @@
-const C='namaz-7',F=['./','index.html','cities.js','themes.js','duas.js','manifest.webmanifest','icon-192.png'];
+const C='namaz-8',F=['./','index.html','cities.js','themes.js','duas.js','manifest.webmanifest','icon-192.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 // Newest version when online, the saved one when offline.
