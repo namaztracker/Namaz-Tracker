@@ -41,7 +41,7 @@ const T=[
 {id:'past',t:'Mark an earlier day',w:'yesterday past previous earlier old day date back forgot forgotten last week before',a:'Use the arrows beside the day to go back. For an older day, open My record and tap the date.',s:'bar'},
 {id:'grey',t:'The buttons are grey',w:'grey gray disabled cannot cant locked not working press future next tap nothing',a:'A namaz opens for marking when its azan time begins. Until then its buttons stay grey.',s:'rows'},
 {id:'rakaat',t:'See the rakaats',w:'rakaat rakat rakaats raka sunnat sunnah nafl witr farz how many units',a:'Tap a namaz to see its rakaats. You can tick sunnat, nafl and witr as well. They are optional and never change your main record.',s:'rows'},
-{id:'jamaat',t:'Set my masjid’s times',w:'set jamaat time times masjid mosque congregation iqamah iqama jumuah jumma friday change timing timings different',a:'Open the menu and tap Jamaat times. Enter your masjid’s times, and Jumu’ah has its own.',s:'open-set'},
+{id:'jamaat',t:'Set my masjid’s times',w:'set jamaat time times masjid mosque congregation iqamah iqama jumuah change timing timings different',a:'Open the menu and tap Jamaat times. Enter your masjid’s times, and Jumu’ah has its own.',s:'open-set'},
 {id:'azan',t:'Azan times look wrong',w:'azan adhan athan time times wrong incorrect early late minutes method calculation asr hanafi shafi fajr',a:'Azan times are calculated for your city, so a few minutes’ difference is normal. Check your city, Asr time and method in Profile and city.',s:'open-pr'},
 {id:'city',t:'Change city or name',w:'city town location travel travelling move name profile gender change edit',a:'Open the menu, then Profile and city. Your namaz times follow the city you choose.',s:'open-pr'},
 {id:'remind',t:'Azan reminders',w:'reminder reminders notification notifications alarm alert ring bell sound notify remind',a:'This version doesn’t have azan reminders yet. If you’d like them, send a suggestion. It goes to the developer.',s:'open-sg'},
@@ -52,11 +52,13 @@ const T=[
 {id:'count',t:'Count my tasbih',w:'tasbih count counter subhanallah alhamdulillah akbar 33 bead beads zikr dhikr',a:'Open Duas and scroll to Tasbih. Each tap counts one, and it fills when you reach the number.',s:'all'},
 {id:'record',t:'See my record',w:'record history statistics stats calendar total totals progress streak report percentage percent month',a:'Tap My record for your calendar, totals and progress over 7 days, 30 days or all time.',s:'recb'},
 {id:'owe',t:'Missed namaz to make up',w:'make up makeup made qaza missed owe pending remaining list',a:'Every namaz marked Missed is listed under To make up, at the bottom of My record. Tap Made up when you have offered it.',s:'recb'},
+{id:'places',t:'Remember where I prayed',w:'place places where masjid masjids mosque map location gps track tracking visited regular prayed near nearby',a:'If you like, I can remember which masjid you prayed in and show it on a map. It’s off until you turn it on, and it checks your location only when you mark a namaz.',s:'open-mp'},
+{id:'jummah',t:'Jummah times',w:'jummah jumma jumuah friday khutbah sermon time times city london karachi lahore islamabad birmingham bahrain dubai',a:'Open Jummah times and choose a city. Each time shows where it came from. Please check with the masjid before you go.',s:'open-jm'},
 {id:'theme',t:'Change the theme',w:'theme themes colour color design look background masjid picture dark light nabawi haram aqsa faisal blue zayed',a:'Swipe right, or tap your initial at the top, and choose a masjid. The whole app changes with it.',s:'th-l'},
 {id:'hijri',t:'Fix the Islamic date',w:'islamic date hijri moon sighting calendar rajab ramadan shaban wrong day',a:'In the menu, use − or + beside Islamic date to match your local moon sighting.',s:'hj-p'},
 {id:'backup',t:'New phone or reinstall',w:'backup restore new phone reinstall uninstall lose lost data save file transfer move delete',a:'Tap Backup and restore, then Save backup, and keep the file safe. On the new phone, choose Restore.',s:'open-bk'},
 {id:'update',t:'Update the app',w:'update upgrade version latest new install download',a:()=>window.WEB?'The app updates by itself when you open it with internet. Your record stays.':'Download the new version from the app’s page and install it over this one. Don’t uninstall first, so your record stays.'},
-{id:'private',t:'Is my record private?',w:'private privacy data secure security account who see share sent information safe login password',a:'Yes. Your name, city and namaz record stay on this phone. Only a suggestion you choose to send leaves it.'},
+{id:'private',t:'Is my record private?',w:'private privacy data secure security account who see share sent information safe login password',a:'Yes. Your name, record and saved places stay on your phone. The map and the nearby search use the internet, and only when you open them.'},
 {id:'suggest',t:'Send a suggestion',w:'suggest suggestion idea feedback problem bug report contact developer complaint request feature',a:'I’d be glad to pass it on. Tap here to write to the developer.',s:'open-sg'}];
 const TOUR=[
  {big:1,t:(l,n)=>'Assalam-o-Alaikum'+(n?', '+n:''),v:'Assalam-o-Alaikum! I’m Salim. Give me one minute and I’ll show you how everything works.',x:'I’m Salim. Give me one minute and I’ll show you how everything works.',n:'Show me around'},
@@ -66,14 +68,15 @@ const TOUR=[
  {s:'recb',t:'Your record',x:'Your calendar, totals and any missed namaz to make up are kept here.'},
  {s:'q-orb',t:'Find the qibla',x:()=>window.WEB?'Tap here for your qibla angle, wherever your city is.':'Tap here for a live compass. It turns green when you face the qibla.'},
  {s:'all',t:'Listen to the duas',x:'These are the duas after namaz. Tap a loudspeaker to hear one, or listen to them all.'},
- {s:'th-l',t:'Choose your masjid',x:'Pick a theme you love, from Masjid al-Haram to Faisal Masjid. The whole app changes with it.'},
+ {s:'two',t:'Two extras, if you like',x:'Keep a private map of the masjids you pray in, and find Jummah times in major cities. The map stays off unless you turn it on.'},
+ {s:'th-l',t:'Choose your masjid theme',x:'Pick a theme you love, from Masjid al-Haram to Faisal Masjid. The whole app changes with it.'},
  {s:'open-set',t:'Set your jamaat times',x:'These start as estimates. Match them to your own masjid when you can.'},
  {s:'gi',last:1,t:'I’m always here',x:'Tap me whenever you need help, and drag me anywhere along the side. May Allah accept your namaz.',n:'Done'}];
 // His fixed replies.
 const SAY={intro:'I’m Salim, your guide. Tell me a little about you, and I’ll set your namaz times. This stays on your phone.',hi:'Salam! What can I help you with?',salam:'Wa alaikum assalam! What would you like to know about the app?',thanks:'Wa iyyakum. I’m here whenever you need me.',fatwa:'That’s a question for a scholar you trust. I only know my way around this app.',none:'I don’t have an answer for that. I only know this app. You can send your question to the developer.'};
 // A short name for a line, used to find its recording.
 window.lineKey=t=>{let h=2166136261;for(const c of t){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
-window.GUIDE={T,tour:TOUR,SAY,first:['tour','mark','past','jamaat','qibla','duas','owe','backup']};
+window.GUIDE={T,tour:TOUR,SAY,first:['tour','mark','past','jummah','places','qibla','duas','backup']};
 const flat=s=>s.toLowerCase().replace(/[’'`]/g,'').replace(/[^a-z0-9]+/g,' ').trim(),stop=new Set('a an the i my me is it to of in on for do does can how what where when why and or be you your with this that app from at have has are am will would should please want need if so not'.split(' '));
 const near=(a,b)=>{if(a===b)return 1;if(a.length>3&&b.length>3&&(a.startsWith(b)||b.startsWith(a)))return .8;if(Math.abs(a.length-b.length)>1||a.length<5)return 0;let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return 0;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return .7};
 // The best answers to a question. Rulings are not his to give.

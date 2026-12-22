@@ -136,6 +136,17 @@ dialog:focus{outline:none}dialog::backdrop{background:#0008;animation:dimin .3s 
 #set label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}#set input{width:140px;min-height:46px;background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:0 10px}
 #sg :is(textarea,input){width:100%;font:inherit;font-size:16px;color:inherit;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:12px 14px;-webkit-user-select:text;user-select:text}#sg textarea{min-height:120px;resize:vertical}#sg .seg{margin-top:14px}#sg-say{color:var(--goldhi);min-height:24px;margin-top:10px}
 #sg-list p{white-space:pre-wrap;overflow-wrap:anywhere}#sg-list div{border-top:1px solid var(--line);padding:10px 0}#sg-list small{color:var(--soft);font-size:14px}
+#mp{height:92dvh}#jm{height:92dvh}.sheet .x{position:absolute;top:18px;right:12px;border:0;font-size:26px;color:var(--gold)}.sheet>h2{padding-right:46px;font-size:26px}
+#mp-map{height:42vh;min-height:230px;border-radius:20px;margin-top:14px;border:1px solid var(--line);background:var(--deep);z-index:0;overflow:hidden;font-family:Figtree,system-ui,sans-serif}#mp-map .leaflet-control-zoom a{min-height:0;color:var(--ink);background:var(--bg);border-color:var(--line);width:40px;height:40px;line-height:40px}#mp-map .leaflet-control-attribution{background:var(--bg);color:var(--soft);font-size:11px}#mp-map .leaflet-control-attribution a{color:var(--gold)}#mp-map .leaflet-tooltip{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;font-size:14px;font-weight:600;box-shadow:0 4px 14px #0004}#mp-map .leaflet-tooltip::before{display:none}
+.dk #mp-map .leaflet-tile{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.6)}
+.pls>div{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);min-height:62px}.pls>div:first-child{border:0}.pls .pg1{flex:1;border:0;text-align:left;padding:8px 2px;min-height:60px}.pls b{display:block;font-weight:600;overflow-wrap:anywhere}.pls small{color:var(--soft);font-size:14px;display:block}.pls .ed{border:0;color:var(--gold);padding:0 6px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:64px;margin-top:14px;text-align:left;padding:8px 14px}.sw b{display:block;font-weight:600}.sw small{color:var(--soft);font-size:14px}.sw i{flex:none;width:52px;height:31px;border-radius:16px;background:var(--trk);position:relative;transition:background .25s}.sw i::after{content:"";position:absolute;top:3px;left:3px;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0005;transition:transform var(--te) var(--ease)}.sw[aria-checked=true] i{background:var(--t)}.sw[aria-checked=true] i::after{transform:translateX(21px)}
+.fine{color:var(--soft);font-size:14px;margin-top:12px}.say{color:var(--goldhi);min-height:22px;margin-top:10px;font-size:15px}
+#wh input{width:100%;min-height:52px;font-size:16px;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:0 14px;-webkit-user-select:text;user-select:text}#wh .qs{margin-top:10px}.qs button[aria-pressed=true]{background:var(--gold);color:var(--on)}
+.wh{display:block;width:calc(100% - 16px);margin:0 8px 12px;min-height:44px;font-size:14.5px;color:var(--gold);border-color:var(--line);text-align:left}.rh .pw{color:var(--gold)}
+#jm-c{display:flex;gap:8px;overflow-x:auto;margin:14px -18px 0;padding:2px 18px 10px;scrollbar-width:none;overscroll-behavior:contain}#jm-c::-webkit-scrollbar{display:none}#jm-c button{flex:none;min-height:44px;border-radius:22px;font-size:15px;color:var(--gold)}#jm-c button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--on);font-weight:700}
+.jc{border:1px solid var(--line);border-radius:var(--rb);background:var(--hl);padding:14px;margin-top:10px}.jc h3{font-size:20px;color:var(--ink)}.jc small{color:var(--soft);font-size:14px}.jt{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:8px}.jt div{font-size:14px;color:var(--soft)}.jt b{display:block;font:400 25px/1.1 var(--serif);color:var(--goldhi);font-variant-numeric:lining-nums}.jc p{font-size:14.5px;margin-top:7px}.jb{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:14px}.jb a{color:var(--gold);font-weight:600;min-height:44px;display:inline-flex;align-items:center}.bd{color:var(--soft);width:100%;margin-bottom:-6px}.bd::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px}
+#jmh{display:block;width:100%;margin-top:14px;min-height:54px;font-weight:600;color:var(--gold)}
 #idea{display:block;width:100%;margin-top:14px;min-height:54px;font-weight:600}
 .act{display:flex;gap:10px;margin-top:16px}.act button{flex:1;min-height:52px}
 .lab{display:block;margin:18px 0 7px;color:var(--goldhi);font-weight:600}#prof h2{font-size:31px}
@@ -161,13 +172,14 @@ window.NamazStore={load(){const r=ls(R);if(r)return r;
   try{const m=JSON.parse(ls('marks')||'null'),o={};for(const k in m||{})if(/^m-\d{4}-\d\d$/.test(k))o[k]=m[k];return JSON.stringify(o)}catch{return'{}'}},
  previous(){return ls(B)||'{}'},
  save(t){try{const d=String(Math.floor(Date.now()/864e5)),o=ls(R);if(o&&ls(D)!==d){localStorage.setItem(B,o);localStorage.setItem(D,d)}localStorage.setItem(R,t);return true}catch{return false}}};
+window.NamazLoc={find(){const no=w=>window.onLoc(null,0,0,w);if(!navigator.geolocation)return no('none');navigator.geolocation.getCurrentPosition(p=>window.onLoc(p.coords.latitude,p.coords.longitude,p.coords.accuracy),e=>no(e.code===1?'denied':'none'),{enableHighAccuracy:true,timeout:20000,maximumAge:60000})}};
 window.NamazUi={bars(top){document.querySelector('meta[name=theme-color]').content=top}};
 window.NamazFile={save(json,name){const f=new File([json],name,{type:'application/json'}),done=ok=>window.onBackup?.(ok);
   if(navigator.canShare?.({files:[f]}))navigator.share({files:[f]}).then(()=>done(true),e=>done(false));
   else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);done(true)}return true},
  open(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{if(i.files[0])window.onRestore?.(await i.files[0].text())};i.click();return true}};
 navigator.storage?.persist?.();navigator.serviceWorker?.register('sw.js').catch(()=>{});}
-</script><script src="cities.js"></script><script src="themes.js"></script><script src="duas.js"></script><script src="guide.js"></script><script>
+</script><script src="cities.js"></script><script src="themes.js"></script><script src="duas.js"></script><script src="guide.js"></script><script src="jummah.js"></script><script>
 // Marks are kept in this app's own storage on the phone.
 window.claude=(()=>{
  let all={},cb;const read=t=>{try{const v=JSON.parse(t);return v&&typeof v==='object'&&!Array.isArray(v)?v:null}catch(e){return null}};
@@ -197,7 +209,7 @@ window.GATE=new Promise(go=>{const s=navigator.standalone||matchMedia('(display-
  <section id="today" class="card glass"><div class="bar"><button id="prev" aria-label="Previous day">‹</button><div><h2 id="d-name"></h2><p id="d-sub"></p></div><button id="next" aria-label="Next day">›</button></div>
   <p class="status" id="status" role="status">Loading your record…</p><div id="rows"></div></section>
  <section id="sn" class="card glass" aria-label="Sunnah today"><h2 id="sn-t"></h2><p id="sn-x"></p><p class="ref" id="sn-r"></p><p class="muted num" id="sn-c"></p></section>
- <button id="idea" class="glass">Suggest an improvement</button>
+ <button id="jmh" class="glass" hidden>Find Jummah times</button><button id="idea" class="glass">Suggest an improvement</button>
 </main>
 <div id="dim"></div>
 <nav id="dock"><button id="q-orb" class="orb glass" aria-label="Find qibla"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 9L15 6L26 9V24L15 27L4 24Z" fill="#0c0c0d" stroke="currentColor" stroke-width="1.200" stroke-linejoin="round"/><path d="M4 12.500L15 9.700L26 12.500V15.500L15 12.900L4 15.500Z" fill="#e6bf5c"/><path d="M17.500 17.500L20.500 18.100V25.500L17.500 26.300Z" fill="#e6bf5c"/></svg>Qibla</button>
@@ -215,7 +227,7 @@ window.GATE=new Promise(go=>{const s=navigator.standalone||matchMedia('(display-
 
 <section id="menu" class="pg" aria-label="Menu" inert><div class="pin"><div class="ph glass"><button id="me-x" class="ic" aria-label="Close menu">‹</button><div><h2 id="me-n"></h2><p class="muted" id="me-c" style="font-size:14px"></p></div></div>
  <div class="card glass"><h2>Masjid theme</h2><div id="th-l"></div></div>
- <div class="card glass"><button class="mi" id="open-set"><span><b>Jamaat times</b><small>Match your masjid</small></span><i>›</i></button>
+ <div class="card glass"><div id="two"><button class="mi" id="open-mp"><span><b>Where I pray</b><small id="mp-s">Optional map, off</small></span><i>›</i></button><button class="mi" id="open-jm"><span><b>Jummah times</b><small>Karachi, London, Bahrain and more</small></span><i>›</i></button></div><button class="mi" id="open-set" style="border-top:1px solid var(--line)"><span><b>Jamaat times</b><small>Match your masjid</small></span><i>›</i></button>
  <div class="mi" style="cursor:default"><span><b>Islamic date</b><small id="hj-v" class="num"></small></span><span class="stp"><button id="hj-m" aria-label="One day back">−</button><button id="hj-p" aria-label="One day forward">+</button></span></div>
  <button class="mi" id="open-pr"><span><b>Profile and city</b><small>Name, city and timings method</small></span><i>›</i></button><button class="mi" id="open-bk"><span><b>Backup and restore</b><small>For a new phone or a reinstall</small></span><i>›</i></button><button class="mi" id="open-sg"><span><b>Suggest an improvement</b><small>Send an idea or report a problem</small></span><i>›</i></button></div></div></section>
 <dialog id="set" class="sheet grab" aria-labelledby="set-h"><form id="set-f"><h2 id="set-h">Jamaat times</h2><p class="muted">Change these when your masjid does.</p>
@@ -228,6 +240,11 @@ window.GATE=new Promise(go=>{const s=navigator.standalone||matchMedia('(display-
  <label class="lab" for="sg-n">Name (optional)</label><input type="text" id="sg-n" maxlength="60">
  <label class="lab" for="sg-c">Email or WhatsApp, if you want a reply (optional)</label><input type="text" id="sg-c" maxlength="80" autocapitalize="off">
  <p id="sg-say" role="status"></p><div class="act"><button type="button" id="sg-x">Close</button><button class="gold" id="sg-ok">Send</button></div></form><div id="sg-old" hidden><h3 style="margin:22px 0 8px">Sent by you</h3><div id="sg-list"></div></div></dialog>
+<dialog id="mp" class="sheet grab" aria-labelledby="mp-h"><h2 id="mp-h">Where I pray</h2><button type="button" id="mp-x" class="ic x" aria-label="Close">×</button><p class="muted" id="mp-p"></p><div id="mp-map" hidden></div><p class="say" id="mp-say" role="status"></p><div class="pls" id="mp-l"></div>
+ <button type="button" class="sw" id="mp-on" role="switch" aria-checked="false"><span><b>Remember where I pray</b><small>Checks your location once, when you mark a namaz</small></span><i></i></button>
+ <p class="fine">Your places are saved only on this phone. They are in your backup file if you make one, so share that file with care. The map picture comes from OpenStreetMap, which sees the area you look at but not your name or your record.</p><div class="act" id="mp-d"><button type="button" id="mp-del">Delete all places</button></div></dialog>
+<dialog id="wh" class="sheet grab" aria-labelledby="wh-h"><form id="wh-f" novalidate><h2 id="wh-h"></h2><div id="wh-a"><p class="muted" style="margin-top:6px">Your saved places</p><div class="qs" id="wh-l"></div></div><div id="wh-b"><label class="lab" for="wh-n" id="wh-q">Name this place</label><input type="text" id="wh-n" maxlength="60" placeholder="For example, the masjid’s name" autocomplete="off"><div class="qs" id="wh-m"></div><button type="button" id="wh-near" style="width:100%;margin-top:10px;color:var(--gold)">Find masjids near me</button><p class="fine" id="wh-t">This sends your location to OpenStreetMap to look up names. Your name is not sent.</p></div><p class="say" id="wh-say" role="status"></p><div class="act"><button type="button" id="wh-x">Not now</button><button class="gold" id="wh-ok">Save place</button></div></form></dialog>
+<dialog id="jm" class="sheet grab" aria-labelledby="jm-h"><h2 id="jm-h">Jummah times</h2><button type="button" id="jm-x" class="ic x" aria-label="Close">×</button><p class="muted" id="jm-d"></p><div id="jm-c" role="group" aria-label="City"></div><p class="muted" id="jm-n"></p><div id="jm-l"></div><p class="fine" id="jm-f"></p><div class="act"><button type="button" id="jm-s">Correct a time or add a masjid</button></div></dialog>
 <dialog id="prof" class="full" aria-labelledby="p-h"><form id="p-f" novalidate><div id="p-fig" class="wave" hidden><div id="p-sal"></div><button type="button" id="p-v" class="vb" aria-label="Salim’s voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500V14.500H7.500L12 18.500V5.500L7.500 9.500Z" fill="currentColor"/><path class="w" d="M15.500 9A4.300 4.300 0 0 1 15.500 15M18 6.300A8 8 0 0 1 18 17.700"/><path class="x" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg></button></div><h2 id="p-h"></h2><p class="muted" id="p-sub"></p>
  <label class="lab" for="p-name">Your name</label><input type="text" id="p-name" maxlength="40" autocomplete="given-name" autocapitalize="words">
  <span class="lab" id="p-gl">Gender</span><div class="two" role="radiogroup" aria-labelledby="p-gl"><label><input type="radio" name="g" value="m">Male</label><label><input type="radio" name="g" value="f">Female</label></div>
@@ -276,7 +293,7 @@ const enter=(els,o={})=>calm.matches||[...els].forEach((e,i)=>e.animate([{opacit
 // Drag down to close: el listens, scroller() must be at its top.
 function pull(el,scroller,sp,may,shut){
  let g=null;
- el.addEventListener('touchstart',e=>{g=null;if(e.touches.length>1||!may()||el._out||e.target.closest('input,textarea,select'))return;g={x:e.touches[0].clientX,y:e.touches[0].clientY,on:false,tr:new Track,b:0};if(sp.f){sp.stop();g.on=true;g.b=sp.x}},{passive:true});
+ el.addEventListener('touchstart',e=>{g=null;if(e.touches.length>1||!may()||el._out||e.target.closest('input,textarea,select,#mp-map,#jm-c'))return;g={x:e.touches[0].clientX,y:e.touches[0].clientY,on:false,tr:new Track,b:0};if(sp.f){sp.stop();g.on=true;g.b=sp.x}},{passive:true});
  el.addEventListener('touchmove',e=>{if(!g)return;const x=e.touches[0].clientX-g.x,y=e.touches[0].clientY-g.y;
   if(!g.on){if(Math.abs(x)<6&&Math.abs(y)<6)return;if(y<=0||Math.abs(x)>y||scroller().scrollTop>0){g=null;return}g.on=true;g.y+=y;g.b=0}
   if(e.cancelable)e.preventDefault();const d=g.b+e.touches[0].clientY-g.y;g.tr.add(d,e.timeStamp);sp.stop();sp.x=d<0?-band(-d,60):d;sp.v=0;sp.draw(sp.x)},{passive:false});
@@ -359,6 +376,7 @@ const hand=(id,len,w,a,b)=>`<g id="${id}"><path d="M102 ${102+len*.16}L${102+w} 
 let tid=window.THEMES[window.__prefs?.theme]?window.__prefs.theme:'classic',TH=window.THEMES[tid];
 var synced;const resync=()=>{synced=false};
 function drawDials(){
+ document.documentElement.classList.toggle('dk',!!TH.dark);
  const d=TH.d,cap=`<circle cx="100" cy="100" r="6" fill="${d[1]}"/><circle cx="100" cy="100" r="4.600" fill="${d[3]}"/><circle cx="100" cy="100" r="1.600" fill="${d[6]}"/>`;
  resync();$('d-now').innerHTML=window.faceOf(tid,'a')+'<g id="moon"></g>'+hand('nh',45,6,d[0],d[1])+hand('nm',69,4.4,d[0],d[1])+`<g id="ns"><path d="M100 118V28" stroke="${d[2]}" stroke-width="1.6"/><circle cx="100" cy="113" r="3.4" fill="${d[2]}"/></g>`+cap;
  $('d-next').innerHTML=window.faceOf(tid,'b')+`<path id="arc" fill="none" stroke="${d[3]}" stroke-width="4" stroke-linecap="round" opacity=".6"/><g id="gems"></g>`+hand('xh',45,6,d[3],d[4])+hand('xm',69,4.4,d[3],d[4])+cap;
@@ -411,13 +429,14 @@ const told=d=>df(d,{weekday:'long',day:'numeric',month:'long'})+', '+P.filter(n=
 
 const order=()=>lady()?['t','q','m','j']:KS;
 let pickRow;
+const PL=()=>({on:docs.places?.on===true,list:docs.places?.list||{}}),placeAt=(d,n)=>{const id=docs['p-'+D(d).toISOString().slice(0,7)]?.at?.[dom(d)]?.[n];return id&&PL().list[id]||null};
 // Rakaats in the Hanafi school, in the order they are offered. The number, the kind, and a word on it.
 const S1='mu’akkadah',S2='ghair mu’akkadah',RK={Fajr:[[2,'Sunnat',S1],[2,'Farz']],Dhuhr:[[4,'Sunnat',S1],[4,'Farz'],[2,'Sunnat',S1],[2,'Nafl']],Jumuah:[[4,'Sunnat',S1],[2,'Farz'],[4,'Sunnat',S1],[2,'Sunnat','after farz'],[2,'Nafl']],Asr:[[4,'Sunnat',S2],[4,'Farz']],Maghrib:[[3,'Farz'],[2,'Sunnat',S1],[2,'Nafl']],Isha:[[4,'Sunnat',S2],[4,'Farz'],[2,'Sunnat',S1],[2,'Nafl'],[3,'Witr','wajib'],[2,'Nafl']]};
 const xid=d=>'x-'+D(d).toISOString().slice(0,7),xkey=(n,d)=>label(n,d)==="Jumu'ah"?'Jumuah':n,extra=(d,p,i)=>docs[xid(d)]?.r?.[dom(d)]?.[p]?.[i]===1;
 function rakaats(n,late,v){const p=xkey(n,sel),L=RK[p];
  return`<div class="rkh"><b>${L.reduce((a,x)=>a+x[0],0)} rakaats</b><small>${n==='Fajr'?`ends at sunrise, ${clock(times(sel).Sunrise)}`:'tick what you offer'}</small></div><div class="rkg">${L.map(([c,k,s],i)=>k==='Farz'?`<button class="rkt fz${v&&v!=='m'?' v':''}" data-f="1" tabindex="-1"><b>${c}</b>Farz<small>main record</small></button>`:`<button class="rkt" id="y-${p}-${i}" data-p="${p}" data-x="${i}" aria-pressed="${extra(sel,p,i)}"${late?' disabled':''}><b>${c}</b>${k}${s?`<small>${s}</small>`:''}</button>`).join('')}</div><p class="rkn">Optional: only farz counts in your main record. Hanafi rakaats are shown; other schools differ.</p>`}
 function tickExtra(d,p,i){if(!ready)return;const id=xid(d);queue=queue.then(async()=>{const c=structuredClone(docs[id]||{r:{}}),q=((c.r??={})[dom(d)]??={})[p]??={};if(q[i]===1)delete q[i];else q[i]=1;try{await col.doc(id).set(c);docs[id]=c}catch(e){say('That was not saved. Tap it again.')}paint()})}
-const drawRows=()=>{$('rows').innerHTML=P.map(n=>`<div class="row" id="r-${n}"><button class="rh" id="e-${n}" data-e="${n}" aria-expanded="false"><span><h3 id="h-${n}"></h3><small class="num">Azan <span id="a-${n}"></span>  ·  Jamaat <span id="j-${n}"></span></small></span><span class="chip" id="k-${n}"></span></button><div class="fold"><div><div class="marks" role="group" aria-labelledby="h-${n}">${order().map(k=>{const o=k==='j'&&lady();return`<button class="${k}${o?' opt':''}" id="b-${n}-${k}" data-n="${n}" data-k="${k}">${ST[k]}${o?'<small>optional</small>':''}</button>`}).join('')}</div><div class="rk" id="x-${n}"></div></div></div></div>`).join('')};drawRows();
+const drawRows=()=>{$('rows').innerHTML=P.map(n=>`<div class="row" id="r-${n}"><button class="rh" id="e-${n}" data-e="${n}" aria-expanded="false"><span><h3 id="h-${n}"></h3><small class="num">Azan <span id="a-${n}"></span>  ·  Jamaat <span id="j-${n}"></span></small><small class="pw" id="w-${n}" hidden></small></span><span class="chip" id="k-${n}"></span></button><div class="fold"><div><div class="marks" role="group" aria-labelledby="h-${n}">${order().map(k=>{const o=k==='j'&&lady();return`<button class="${k}${o?' opt':''}" id="b-${n}-${k}" data-n="${n}" data-k="${k}">${ST[k]}${o?'<small>optional</small>':''}</button>`}).join('')}</div><button class="wh" id="wh-${n}" data-w="${n}" hidden></button><div class="rk" id="x-${n}"></div></div></div></div>`).join('')};drawRows();
 const keep=(el,html)=>{if(el._h===html)return;const f=el.contains(document.activeElement)&&document.activeElement.id;el.innerHTML=el._h=html;if(f)$(f)?.focus()};
 
 function paint(){
@@ -431,8 +450,9 @@ function paint(){
   $('r-'+n).classList.toggle('on',u.d===sel&&u.n===n);
   const v=get(sel,n);for(const k of KS){const b=$(`b-${n}-${k}`);b.setAttribute('aria-pressed',v===k);b.disabled=!ready||(t[n]>now&&!v)}
   const s=$('k-'+n),late=t[n]>now&&!v;s.className='chip '+(v?'v '+v:late?'n':'go');s.textContent=v?ST[v]:late?(u.d===sel&&u.n===n?'Next':''):'Mark';
-  const ex=n===open&&(!late||pickRow===n),more=ex&&pickRow===n;$('r-'+n).classList.toggle('more',more);if(more)keep($('x-'+n),rakaats(n,late,v));$('r-'+n).classList.toggle('ex',ex);$('e-'+n).setAttribute('aria-expanded',ex);
+  const pw=v&&v!=='m'?placeAt(sel,n):null;$('w-'+n).hidden=!pw;$('w-'+n).textContent=pw?pw.n:'';$('wh-'+n).hidden=!v||v==='m'||!(PL().on||pw);$('wh-'+n).textContent=pw?'Change where you prayed  ›':'Add where you prayed  ›';const ex=n===open&&(!late||pickRow===n),more=ex&&pickRow===n;$('r-'+n).classList.toggle('more',more);if(more)keep($('x-'+n),rakaats(n,late,v));$('r-'+n).classList.toggle('ex',ex);$('e-'+n).setAttribute('aria-expanded',ex);
  }
+ {const pl=PL(),k=Object.keys(pl.list).length;$('mp-s').textContent=pl.on?k?`On, ${k} place${k>1?'s':''} saved`:'On':k?`Off, ${k} place${k>1?'s':''} saved`:'Optional map, off';const w=D(td).getUTCDay();$('jmh').hidden=w!==4&&w!==5}
  // Record
  const days=allDays(),first=days[0],from=range?td-range+1:-Infinity,c={j:0,t:0,q:0,m:0},per={};let un=0;
  for(const n of P)per[n]={j:0,t:0,q:0,m:0};
@@ -460,8 +480,9 @@ const go=d=>{const was=sel;sel=Math.min(today(),d);pickRow=undefined;paint();if(
 $('prev').onclick=()=>go(sel-1);$('next').onclick=()=>go(sel+1);
 $('cal').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.d);recd(false);setTimeout(()=>scrollTo({top:$('today').offsetTop-14}),60)}};
 $('rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.e){const n=b.dataset.e;pickRow=pickRow===n?null:n;return paint()}
+ if(b.dataset.w){tap();return askWhere(sel,b.dataset.w)}
  if(b.dataset.x)return tickExtra(sel,b.dataset.p,b.dataset.x);if(b.dataset.f)return;
- const{n,k}=b.dataset;if(pickRow!==n)pickRow=undefined;const nv=get(sel,n)===k?null:k;tap();mark(sel,n,nv);if(nv&&!calm.matches){$('k-'+n).animate([{scale:.7},{scale:1.12,offset:.45},{scale:1}],{duration:420,easing:'cubic-bezier(.3,.7,.3,1)'});if(/[jt]/.test(nv)&&P.every(p=>/[jt]/.test(get(sel,p)||'')))P.forEach((p,i)=>$('k-'+p).animate([{scale:1},{scale:1.16,filter:'brightness(1.35)'},{scale:1}],{duration:560,delay:260+i*80,easing:'ease-out'}))}};
+ const{n,k}=b.dataset;if(pickRow!==n)pickRow=undefined;const nv=get(sel,n)===k?null:k;tap();mark(sel,n,nv);placed(sel,n,nv);if(nv&&!calm.matches){$('k-'+n).animate([{scale:.7},{scale:1.12,offset:.45},{scale:1}],{duration:420,easing:'cubic-bezier(.3,.7,.3,1)'});if(/[jt]/.test(nv)&&P.every(p=>/[jt]/.test(get(sel,p)||'')))P.forEach((p,i)=>$('k-'+p).animate([{scale:1},{scale:1.16,filter:'brightness(1.35)'},{scale:1}],{duration:560,delay:260+i*80,easing:'ease-out'}))}};
 const nums=()=>[...$('big').querySelectorAll('b')].map(b=>+b.textContent);
 // Totals roll to their new value.
 function count(from){if(calm.matches)return;const B=[...$('big').querySelectorAll('b')],to=B.map(b=>+b.textContent),t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/650),e=1-(1-k)**4;if(B[0]?.isConnected){B.forEach((b,i)=>b.textContent=Math.round((from[i]||0)+(to[i]-(from[i]||0))*e));if(k<1)requestAnimationFrame(f)}};requestAnimationFrame(f)}
@@ -554,7 +575,7 @@ $('prof').oncancel=e=>{if(!me)e.preventDefault()};
 const leave=(d,f)=>()=>{$(d).close();f()};
 $('open-prof').onclick=()=>{if(!ready)return;me?side(-1):openProf()};$('me-x').onclick=()=>side(0);
 $('open-pr').onclick=()=>openProf();$('open-bk').onclick=()=>{$('bk').showModal();document.activeElement?.blur()};$('bk-x').onclick=()=>$('bk').close();
-for(const d of[$('set'),$('bk'),$('sg'),$('gd')])d.addEventListener('click',e=>{if(e.target===d&&e.clientY<d.getBoundingClientRect().top)d.close()});
+for(const d of[$('set'),$('bk'),$('sg'),$('gd'),$('mp'),$('wh'),$('jm')])d.addEventListener('click',e=>{if(e.target===d&&e.clientY<d.getBoundingClientRect().top)d.close()});
 const shift=n=>{hadj=Math.max(-3,Math.min(3,adjOf()+n));lastMin=-1;tick();col.doc('prefs').set({...docs.prefs,hj:hadj}).catch(()=>{})};$('hj-m').onclick=()=>shift(-1);$('hj-p').onclick=()=>shift(1);
 $('p-x').onclick=()=>$('prof').close();
 // Starting jamaat times for a new city, from today's azan.
@@ -563,7 +584,7 @@ function applyMe(v){qiblaOff();me=v;city=v.city;asr=v.asr;meth=v.meth;memo={};se
 $('p-f').onsubmit=async e=>{e.preventDefault();const name=$('p-name').value.trim(),g=[...document.getElementsByName('g')].find(x=>x.checked)?.value;
  const bad=!name?'Please enter your name.':!g?'Please choose male or female.':!pick?'Please choose your city from the list.':'';if(bad)return $('p-err').textContent=bad;
  const first=!me,v={name,g,city:pick,asr:+$('p-asr').value,meth:$('p-meth').value},old=me?.city||KHI,moved=old.n!==pick.n||old.c!==pick.c||old.a!==pick.a;
- try{const nc=moved?using(v.city,v.asr,v.meth,guess):cfg;if(moved)await col.doc('settings').set(nc);await col.doc('profile').set(v);if(first)await col.doc('prefs').set({...docs.prefs,v:10});cfg=nc;applyMe(v);tick();$('prof').close();scrollTo(0,0);if(first)setTimeout(tour,520);else if(moved&&!lady())hint(`Jamaat times for ${pick.n} are estimates. Set your masjid’s times.`)}catch(x){$('p-err').textContent='Your profile was not saved. Please try again.'}};
+ try{const nc=moved?using(v.city,v.asr,v.meth,guess):cfg;if(moved)await col.doc('settings').set(nc);await col.doc('profile').set(v);if(first)await col.doc('prefs').set({...docs.prefs,v:12});cfg=nc;applyMe(v);tick();$('prof').close();scrollTo(0,0);if(first)setTimeout(tour,520);else if(moved&&!lady())hint(`Jamaat times for ${pick.n} are estimates. Set your masjid’s times.`)}catch(x){$('p-err').textContent='Your profile was not saved. Please try again.'}};
 function hint(t,b='Set',fn=()=>openSet(cfg)){$('toast-t').textContent=t;$('toast-u').textContent=b;undo=fn;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,12000)}
 const goodMe=v=>v?.name&&/^[mf]$/.test(v.g)&&v.city?.z&&M[v.meth];
 
@@ -573,7 +594,7 @@ let after=null;
 function useTheme(id){tid=id;TH=window.THEMES[id];window.paintTheme(id);drawDials();drawQ();lastMin=-1;tick();$('th-l').querySelectorAll('.th').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))}
 $('th-l').onclick=e=>{const b=e.target.closest('.th');if(!b)return;const id=b.dataset.id,go=()=>useTheme(id);
  tap();root.style.setProperty('--tx',e.clientX+'px');root.style.setProperty('--ty',e.clientY+'px');document.startViewTransition&&!calm.matches?document.startViewTransition(go):go();
- col?.doc('prefs').set({...docs.prefs,theme:id,v:10}).catch(()=>say('The theme was not saved. Please choose it again.'))};
+ col?.doc('prefs').set({...docs.prefs,theme:id,v:12}).catch(()=>say('The theme was not saved. Please choose it again.'))};
 
 // ---- Duas after namaz
 const GR=[['all','After every farz namaz','From Hisn al-Muslim, a well-known collection of masnoon duas.'],['fajr','Also after Fajr',''],['fm','Also after Fajr and Maghrib','']];
@@ -666,6 +687,9 @@ window.onRestore=async text=>{
   for(const id in f.docs){if(!/^x-\d{4}-\d\d$/.test(id))continue;const b=structuredClone(docs[id]||{r:{}}),R=f.docs[id]?.r;b.r??={};
    for(const d in R||{})if(/^([1-9]|[12]\d|3[01])$/.test(d))for(const p in R[d])if(RK[p])for(const i in R[d][p])if(RK[p][i]&&R[d][p][i]===1)((b.r[d]??={})[p]??={})[i]=1;
    await col.doc(id).set(b)}
+  // Places come back too; following stays as it is on this phone.
+  {const fl=f.docs.places?.list,b=structuredClone(docs.places||{on:false});b.list??={};let ch=0;for(const id in fl||{}){const x=fl[id];if(/^l[a-z0-9]{4,14}$/.test(id)&&!b.list[id]&&typeof x?.n==='string'&&Math.abs(x.a)<=90&&Math.abs(x.o)<=180){b.list[id]={n:x.n.slice(0,60),a:x.a,o:x.o};ch++}}if(ch)await col.doc('places').set(b);
+   for(const id in f.docs){if(!/^p-\d{4}-\d\d$/.test(id))continue;const c=structuredClone(docs[id]||{}),A=f.docs[id]?.at;c.at??={};for(const d in A||{})if(/^([1-9]|[12]\d|3[01])$/.test(d))for(const p of P)if(b.list[A[d]?.[p]]&&!c.at[d]?.[p])(c.at[d]??={})[p]=A[d][p];await col.doc(id).set(c)}}
   if(!me&&goodMe(f.docs.profile)){const p=f.docs.profile;await col.doc('profile').set(p);if(f.docs.settings&&goodCfg(f.docs.settings)){cfg=f.docs.settings;await col.doc('settings').set(cfg)}
    const t=f.docs.prefs?.theme;if(window.THEMES[t]){await col.doc('prefs').set({theme:t,v:6});useTheme(t)}applyMe(p)}
   if(me&&$('prof').open)$('prof').close();lastMin=-1;tick();
@@ -766,13 +790,103 @@ function openGuide(){hush();gB++;$('gd-l').replaceChildren();$('gd-i').value='';
  const p=document.createElement('span');put('sb',p);say2(p,`Salam, ${me.name}. What can I help you with?`,$('gd-f'),window.GUIDE.SAY.hi);chips(l.map(byId))}
 $('gd-x').onclick=()=>$('gd').close();$('gd-q').onsubmit=e=>{e.preventDefault();const q=$('gd-i').value.trim();if(!q)return;$('gd-i').value='';put('sb me',q);reply(q)};
 
+// ---- Where I pray: off until turned on, and kept only on this phone.
+// places {on, list:{id:{n,a,o}}} and one document a month, p-YYYY-MM {at:{day:{Fajr:id}}}.
+const pid=d=>'p-'+D(d).toISOString().slice(0,7);
+function store(id,edit){queue=queue.then(async()=>{const c=structuredClone(docs[id]||{});edit(c);try{await col.doc(id).set(c);docs[id]=c}catch(e){say('That place was not saved. Please try again.')}paint();if($('mp').open)mpPaint()});return queue}
+const setPlace=(d,n,id)=>store(pid(d),c=>{const x=(c.at??={})[dom(d)]??={};if(id)x[n]=id;else delete x[n]});
+const metres=(a,b)=>{const y=(a.a-b.a)*111195,x=(a.o-b.o)*111195*Math.cos(a.a*rad);return Math.hypot(x,y)};
+// One look at the phone's location: {a,o,r} or {why}. ask: the phone may show its permission question.
+let locP=null,locOk=null;window.onLoc=(a,o,r,why)=>locOk?.(a==null?{why}:{a,o,r});
+const locate=ask=>locP??=new Promise(ok=>{const t=setTimeout(()=>ok({why:'none'}),ask?90000:26000);locOk=v=>{clearTimeout(t);ok(v)};if(!window.NamazLoc)return locOk({why:'none'});window.NamazLoc.find(ask)}).finally(()=>{locP=locOk=null});
+const WHY={denied:'Location is not allowed for this app. You can allow it in your phone’s settings.',off:'Location is switched off on this phone. Switch it on and try again.',none:'Your location could not be found. Try again near a window or outside.',rough:'The phone only knows your rough area. Allow precise location for this app and try again.'};
+const nearest=l=>{let b=null,m=1e9;for(const[id,x]of Object.entries(PL().list)){const k=metres(x,l);if(k<m){m=k;b=id}}return m<=Math.max(110,Math.min(l.r,150))?b:null};
+// After a mark: only for the namaz whose time it is now.
+async function placed(d,n,v){
+ if(!v||v==='m'){if(docs[pid(d)]?.at?.[dom(d)]?.[n])setPlace(d,n,null);return}
+ if(!PL().on||!/[jt]/.test(v)||d!==today()||placeAt(d,n))return;
+ const t=times(d),nx=P[P.indexOf(n)+1],now=Date.now();if(now<t[n]||now>(n==='Fajr'?t.Sunrise:nx?t[nx]:Infinity))return;
+ const l=await locate(false);if(!/[jt]/.test(get(d,n)||'')||!PL().on||placeAt(d,n))return;
+ if(l.why)return l.why==='none'?0:hint(WHY[l.why],'OK',()=>{});if(l.r>200)return;
+ const id=nearest(l);if(id){await setPlace(d,n,id);return hint(`${label(n,d)} at ${PL().list[id].n}`,'Change',()=>askWhere(d,n))}
+ hint('You’re somewhere new. Save this place?','Add',()=>askWhere(d,n,l))}
+let wA=null;
+function askWhere(d,n,l=null){
+ wA={d,n,l,pick:null};$('toast').hidden=true;$('wh-h').textContent=`Where did you pray ${label(n,d)}?`;$('wh-n').value='';$('wh-say').textContent='';$('wh-m').replaceChildren();$('wh-near').hidden=false;$('wh-near').disabled=false;
+ $('wh-q').textContent='Or name the place you are in now';const cnt=tally(),L=Object.entries(PL().list).sort((a,b)=>(cnt[b[0]]?.c||0)-(cnt[a[0]]?.c||0)),cur=docs[pid(d)]?.at?.[dom(d)]?.[n];
+ $('wh-a').hidden=!L.length;if(!L.length)$('wh-q').textContent='Name the place you are in now';
+ $('wh-l').replaceChildren(...L.map(([id,x])=>{const b=btn(x.n,()=>{setPlace(d,n,id===cur?null:id);$('wh').close()});b.setAttribute('aria-pressed',id===cur);return b}));
+ $('wh').showModal();$('wh').scrollTop=0;document.activeElement?.blur()}
+async function here(){const w=wA;if(w.l&&!w.l.why)return w.l;$('wh-say').textContent='Finding where you are…';const l=await locate(true);if(wA!==w)return null;if(l.why||l.r>200){$('wh-say').textContent=WHY[l.why||'rough'];return null}$('wh-say').textContent='';return w.l=l}
+$('wh-near').onclick=async()=>{const b=$('wh-near'),w=wA;b.disabled=true;const l=await here();if(!l){b.disabled=false;return}
+ $('wh-say').textContent='Looking for masjids…';let X=[];
+ try{const c=new AbortController(),t=setTimeout(()=>c.abort(),20000),r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',signal:c.signal,body:new URLSearchParams({data:`[out:json][timeout:15];nwr(around:800,${l.a.toFixed(5)},${l.o.toFixed(5)})["amenity"="place_of_worship"]["religion"="muslim"];out center 40;`})});clearTimeout(t);if(!r.ok)throw 0;X=(await r.json()).elements}catch{if(wA===w){$('wh-say').textContent='The search did not work. Check your internet, or type the name.';b.disabled=false}return}
+ if(wA!==w)return;const seen=new Set;X=X.map(e=>({n:String(e.tags?.['name:en']||e.tags?.name||'').trim().slice(0,60),a:e.lat??e.center?.lat,o:e.lon??e.center?.lon})).filter(x=>x.n&&Number.isFinite(x.a)&&Number.isFinite(x.o)&&!seen.has(x.n)&&seen.add(x.n)).map(x=>({...x,m:metres(x,l)})).sort((a,b)=>a.m-b.m).slice(0,6);
+ $('wh-say').textContent=X.length?'Tap yours, then save.':'No named masjid was found here. Please type the name.';b.hidden=X.length>0;b.disabled=false;
+ $('wh-m').replaceChildren(...X.map(x=>{const q=btn(`${x.n}, ${x.m<30?'here':Math.round(x.m/10)*10+' m'}`,()=>{$('wh-n').value=x.n;w.pick=x;[...$('wh-m').children].forEach(z=>z.setAttribute('aria-pressed',z===q))});return q}))};
+$('wh-f').onsubmit=async e=>{e.preventDefault();const w=wA,n=$('wh-n').value.trim();if(!n){$('wh-say').textContent='Type a name first.';return}
+ $('wh-ok').disabled=true;const l=w.pick?.n===n?w.pick:await here();$('wh-ok').disabled=false;if(!l||wA!==w)return;
+ const old=Object.entries(PL().list).find(([,x])=>x.n.toLowerCase()===n.toLowerCase()&&metres(x,l)<400),id=old?old[0]:'l'+Date.now().toString(36);
+ if(!old)await store('places',c=>{(c.list??={})[id]={n,a:+l.a.toFixed(5),o:+l.o.toFixed(5)}});await setPlace(w.d,w.n,id);$('wh').close()};
+$('wh-x').onclick=()=>$('wh').close();$('wh').addEventListener('close',()=>{wA=null});
+const tally=()=>{const o={};for(const k in docs){const m=/^p-(\d{4})-(\d\d)$/.exec(k);if(m)for(const d in docs[k].at||{}){const day=Date.UTC(+m[1],m[2]-1,+d)/DAY;for(const p in docs[k].at[d]){const x=o[docs[k].at[d][p]]??={c:0,last:0};x.c++;x.last=Math.max(x.last,day)}}}return o};
+let map=null,mk={},mpFit=false,mpBad=false;
+const libs={},lib=u=>libs[u]??=new Promise((ok,no)=>{const x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=()=>{delete libs[u];no()};document.head.append(x)});
+async function mpMap(L,cnt){
+ try{await lib('leaflet.js')}catch{return $('mp-map').hidden=true}if(!$('mp').open)return;const G=window.L;
+ if(!map){map=G.map('mp-map',{zoomControl:true,attributionControl:true});map.attributionControl.setPrefix(false);G.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'}).on('tileerror',()=>{if(!mpBad){mpBad=true;$('mp-say').textContent='The map picture needs internet. Your places are listed below.'}}).on('tileload',()=>{if(mpBad){mpBad=false;$('mp-say').textContent=''}}).addTo(map)}
+ for(const k in mk)mk[k].remove();mk={};const col2=getComputedStyle(root).getPropertyValue('--gold').trim();
+ for(const[id,x]of L){const t=document.createElement('span');t.textContent=`${x.n}, ${cnt[id]?.c||0}`;mk[id]=G.circleMarker([x.a,x.o],{radius:Math.min(26,9+Math.sqrt(cnt[id]?.c||0)*2.6),color:'#fff',weight:2,fillColor:col2,fillOpacity:.88}).bindTooltip(t,{permanent:L.length<6,direction:'top',offset:[0,-8]}).addTo(map)}
+ if(!mpFit){mpFit=true;map.invalidateSize();map.fitBounds(L.map(([,x])=>[x.a,x.o]),{padding:[46,46],maxZoom:16,animate:false})}}
+function mpPaint(){
+ const pl=PL(),cnt=tally(),L=Object.entries(pl.list).sort((a,b)=>(cnt[b[0]]?.c||0)-(cnt[a[0]]?.c||0)),all=L.reduce((a,[id])=>a+(cnt[id]?.c||0),0);
+ $('mp-on').setAttribute('aria-checked',pl.on);$('mp-d').hidden=!L.length;$('mp-map').hidden=!L.length;
+ $('mp-p').textContent=L.length?`${all} namaz at ${L.length} place${L.length>1?'s':''}.`:pl.on?'It’s on. Mark your next namaz when you are at the masjid, and it will appear here.':'If you like, the app can remember which masjid you prayed in and show your places on a map. It is off until you turn it on.';
+ $('mp-l').replaceChildren(...L.map(([id,x])=>{const d=document.createElement('div'),b=document.createElement('button'),t=document.createElement('b'),m=document.createElement('small'),k=cnt[id];b.className='pg1';t.textContent=x.n;m.textContent=k?`${k.c} namaz, last on ${df(k.last,{day:'numeric',month:'long'})}`:'No namaz yet';b.append(t,m);b.onclick=()=>{tap();$('mp').scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});map?.setView([x.a,x.o],17,{animate:!calm.matches});mk[id]?.openTooltip()};
+  d.append(b,btn('Rename',()=>{const i=document.createElement('input');i.type='text';i.maxLength=60;i.value=x.n;i.style.cssText='flex:1;min-height:48px;font-size:16px;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:0 12px;user-select:text;-webkit-user-select:text';d.replaceChildren(i,btn('Save',()=>{const n=i.value.trim();if(n)store('places',c=>{c.list[id].n=n});else mpPaint()},'ed'));i.focus()},'ed'),btn('Delete',()=>{const keepL=structuredClone(docs.places);store('places',c=>{delete c.list[id]});$('mp-say').replaceChildren(`${x.n} was deleted. `,btn('Undo',()=>{$('mp-say').textContent='';store('places',c=>{(c.list??={})[id]=keepL.list[id]})}))},'ed'));return d}));
+ if(L.length)mpMap(L,cnt)}
+const openMp=()=>{mpFit=false;$('mp-say').textContent='';askDel=false;$('mp-del').textContent='Delete all places';$('mp').showModal();$('mp').scrollTop=0;mpPaint()};
+$('open-mp').onclick=openMp;$('mp-x').onclick=()=>$('mp').close();
+$('mp-on').onclick=async()=>{tap();if(PL().on){store('places',c=>{c.on=false});$('mp-say').textContent='Off. Your location will not be checked. Saved places stay until you delete them.';return}
+ $('mp-on').disabled=true;$('mp-say').textContent='Your phone may ask for permission…';const l=await locate(true);$('mp-on').disabled=false;
+ if(l.why==='denied'){$('mp-say').textContent=WHY.denied;return}await store('places',c=>{c.on=true;c.list??={}});$('mp-say').textContent=l.why?WHY[l.why]:l.r>200?WHY.rough:'On. The app will check your location only when you mark a namaz.'};
+let askDel=false;$('mp-del').onclick=()=>{if(!askDel){askDel=true;$('mp-del').textContent='Tap again to delete for good';return}
+ askDel=false;$('mp-del').textContent='Delete all places';store('places',c=>{c.list={}});for(const k in docs)if(/^p-/.test(k))store(k,c=>{c.at={}});$('mp-say').textContent='All places were deleted.'};
+
+// ---- Jummah times: a list with the app, refreshed from the app's site when there is internet.
+const JOK=v=>v&&typeof v.checked==='string'&&Array.isArray(v.cities)&&v.cities.length>0&&v.cities.every(c=>c.n&&c.c&&Number.isFinite(c.a)&&Number.isFinite(c.o)&&c.z&&Array.isArray(c.list));
+let J=window.JUMMAH,jAt=null,jGot=false;try{const v=JSON.parse(localStorage.getItem('jummah'));if(JOK(v)&&(v.v||0)>(J.v||0))J=v}catch{}
+const jFetch=async()=>{if(jGot)return;try{const r=await fetch(window.WEB?'jummah.json':'https://namaztracker.github.io/Namaz-Tracker/jummah.json',{cache:'no-cache'});if(!r.ok)return;const v=await r.json();jGot=true;if(JOK(v)&&(v.v||0)>(J.v||0)){J=v;try{localStorage.setItem('jummah',JSON.stringify(v))}catch{}if($('jm').open)jPaint()}}catch{}};
+const jHome=()=>{let b=0,m=1e12;J.cities.forEach((c,i)=>{const k=metres(c,city)+(c.c===city.c?0:3e6);if(k<m){m=k;b=i}});return b};
+const BAD={m:['t','From the masjid'],g:['t','Official'],d:['q','Listed online, please check'],e:['q','Worked out from the sun'],u:['m','Not confirmed']};
+const el2=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const t12=x=>{const[h,m]=x.split(':').map(Number);return`${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`};
+function jPaint(){
+ const c=J.cities[jAt=Math.min(jAt??jHome(),J.cities.length-1)];
+ $('jm-c').replaceChildren(...J.cities.map((x,i)=>{const b=btn(x.n,()=>{jAt=i;jPaint();enter($('jm-l').children,{y:22,gap:45,ms:480})});b.setAttribute('aria-pressed',i===jAt);return b}));
+ const on=$('jm-c').children[jAt];$('jm-c').scrollLeft=on.offsetLeft-$('jm-c').offsetWidth/2+on.offsetWidth/2;
+ using({n:c.n,c:c.c,a:c.a,o:c.o,z:c.z},1,methOf(c),()=>{
+  let d=today();while(!fri(d))d++;const noon=lt(d,720),summer=/^Europe/.test(c.z)&&off(noon)>0,dh=clock(times(d).Dhuhr);
+  $('jm-d').textContent=`For ${df(d,{weekday:'long',day:'numeric',month:'long'})}, in ${c.n} time.`;$('jm-n').textContent=c.note||'';
+  $('jm-l').replaceChildren(...c.list.map(x=>{const a=el2('article','jc'),k=summer?x.ks:x.k,j=summer?x.js:x.j,[cl,bd]=BAD[x.q]||BAD.u,T=el2('div','jt'),old=summer&&x.w;a.append(el2('h3','',x.n),el2('small','',x.ar));
+   const add=(t,l)=>{const q=el2('div');q.append(el2('b','num',t),l);T.append(q)};
+   if(x.e)add('About '+dh,'Dhuhr azan, khutbah follows');else if(!old){const kk=k||(summer&&!x.js&&!x.ks?x.k:null),jj=j||(summer&&!x.js&&!x.ks?x.j:null);if(kk)add(t12(kk),'Khutbah');if(jj)add(t12(jj),'Prayer')}
+   if(T.children.length)a.append(T);else a.append(el2('p','',old?'We only have the winter time. Please ask the masjid.':'Please ask the masjid for the time.'));
+   if(x.x&&!old)a.append(el2('p','',x.x));
+   const f=el2('div','jb'),s=el2('span','bd '+cl,bd),lk=(t,u)=>{const y=el2('a','',t);y.href=u;y.target='_blank';y.rel='noopener noreferrer';f.append(y)};f.append(s);
+   if(!/^All /.test(x.n))lk('Directions','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.n+', '+(/^(First|Second),/.test(x.ar)?'':x.ar+', ')+c.n));if(/^https:\/\//.test(x.u||''))lk('Source',x.u);a.append(f);return a}))});
+ $('jm-f').textContent=`Checked in ${J.checked}. Masjids change their times, so please check with yours before you go.`}
+const openJm=()=>{jAt=null;$('jm').showModal();$('jm').scrollTop=0;jPaint();jFetch()};
+$('open-jm').onclick=$('jmh').onclick=openJm;$('jm-x').onclick=()=>$('jm').close();
+$('jm-s').onclick=()=>{const c=J.cities[jAt].n;$('jm').close();setTimeout(()=>{openSg();$('sg-t').value=`Jummah time in ${c}. Masjid: `},420)};
+
 // ---- Suggestions, emailed through Web3Forms. The key is public by design and shows no address.
 const KEY='a79d0134-e54a-409b-90bf-e9da4786bace',sgLoad=()=>{try{const v=JSON.parse(localStorage.getItem('sent'));return Array.isArray(v)?v:[]}catch{return[]}},sgSave=()=>{try{localStorage.setItem('sent',JSON.stringify(sent))}catch{}};
 let sent=sgLoad(),kind='Idea',busy=null;
 const setKind=k=>{kind=k;document.querySelectorAll('#sg-k button').forEach((b,i)=>{b.setAttribute('aria-pressed',b.dataset.k===k);if(b.dataset.k===k)$('sg-k').style.setProperty('--at',i)})};setKind('Idea');
 $('sg-k').onclick=e=>{const b=e.target.closest('button');if(b)setKind(b.dataset.k)};
 function sgPaint(){$('sg-old').hidden=!sent.length;$('sg-list').replaceChildren(...sent.slice().reverse().map(x=>{const d=document.createElement('div'),p=document.createElement('p'),m=document.createElement('small');p.textContent=x.text;m.textContent=x.kind+', '+new Date(x.at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+(x.wait?', waiting to send':'');d.append(p,m);return d}))}
-async function sgPost(x){const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Namaz app: new '+x.kind.toLowerCase(),from_name:'Namaz app',type:x.kind,message:x.text,name:x.name||'Not given',contact:x.contact||'Not given',app:window.WEB?'iPhone or web, 11':'Android 11'})}),j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw Error('refused')}finally{clearTimeout(t)}}
+async function sgPost(x){const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Namaz app: new '+x.kind.toLowerCase(),from_name:'Namaz app',type:x.kind,message:x.text,name:x.name||'Not given',contact:x.contact||'Not given',app:window.WEB?'iPhone or web, 12':'Android 12'})}),j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw Error('refused')}finally{clearTimeout(t)}}
 // One run at a time; a message sent meanwhile is picked up by the same run.
 function flush(){return busy??=(async()=>{try{for(let x;x=sent.find(x=>x.wait);){await sgPost(x);delete x.wait;sgSave()}}catch{}finally{busy=null;sgPaint()}})()}
 const openSg=()=>{$('sg-n').value||=me?.name||'';$('sg-say').textContent='';sgPaint();$('sg').showModal();$('sg').scrollTop=0;document.activeElement?.blur()};
@@ -797,7 +911,7 @@ async function connect(){
  col=db.collection('data/users/'+id);
  col.onSnapshot(s=>{
   docs={};for(const x of s.docs){if(x.id==='settings'){const v=x.data();if(goodCfg(v))cfg=v}else if(x.id==='profile'){const v=x.data();if(!me&&goodMe(v))applyMe(v)}else{docs[x.id]=x.data();if(x.id==='prefs'&&Number.isInteger(docs.prefs?.hj))hadj=docs.prefs.hj}}
-  if(!s.metadata.fromCache){clearTimeout(slow);if(!ready){ready=true;say('');welcome();setTimeout(()=>{if(!co)giShow()},1500);if(!me)openProf();else if(!(docs.prefs?.v>=10)){setTimeout(()=>{if(!document.querySelector('dialog[open]')&&!pos)hint('Meet Salim, your new guide. Want a quick look around?','Show me',tour)},1700);col.doc('prefs').set({...docs.prefs,v:10}).catch(()=>{})}}}
+  if(!s.metadata.fromCache){clearTimeout(slow);if(!ready){ready=true;say('');welcome();setTimeout(()=>{if(!co)giShow()},1500);if(!me)openProf();else if(!(docs.prefs?.v>=12)){const old=!(docs.prefs?.v>=10);setTimeout(()=>{if(!document.querySelector('dialog[open]')&&!pos)old?hint('Meet Salim, your new guide. Want a quick look around?','Show me',tour):hint('New: a private map of where you pray, and Jummah times.','Show me',()=>coach([{...TOUR.find(t=>t.s==='two'),last:1}]))},1700);col.doc('prefs').set({...docs.prefs,v:12}).catch(()=>{})}}}
   lastMin=-1;tick();
  },()=>{clearTimeout(slow);ready=false;say('Your record is not available right now. Close and reopen the page.');paint()});
 }
